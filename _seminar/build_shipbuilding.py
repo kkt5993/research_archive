@@ -24,8 +24,12 @@ for code, v in ledger.items():
     assert v["close_1021"] == krx[code]["last_close"] == daily[code]["2026-10-21"], code
     assert v["close_1020"] == daily[code]["2026-10-20"], code
 
-# 8/28 원장 90일 목표가 — _시총상위_종목표.md 의 「2026-08-28 원장 기준 표」에서 읽는다
-md = (SHIP / "_시총상위_종목표.md").read_text(encoding="utf-8")
+# 8/28 원장 90일 목표가 — _시총상위_종목표.md 의 「2026-08-28 원장 기준 표」에서 읽는다.
+# 종목표는 12-02에 '지금 판 + 변화' 한 판으로 바뀌어 이 절이 없다. 세미나(10/21 기준)를 만든 판(2659f42)을 git 에서 읽는다.
+import subprocess
+SRC_REV = "2659f42"
+md = subprocess.run(["git", "-C", str(ROOT), "show", f"{SRC_REV}:10_국내주식/07_조선/_시총상위_종목표.md"],
+                    capture_output=True, text=True, check=True).stdout
 sec = md.split("## 2026-08-28 원장 기준 표")[1]
 tp0828 = {}
 for line in sec.splitlines():

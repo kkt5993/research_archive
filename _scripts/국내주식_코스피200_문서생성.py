@@ -22,6 +22,9 @@
   10_국내주식 아래 낡은 '시장 상황' 블록을 가진 모든 문서에 최신 블록을 얹는다
 
 계산은 전부 여기서 한다. 다시 돌려도 같은 결과다(멱등).
+
+예외: 종목표에 "직전 판 … research_archive/blob/…" 줄이 있는 업종 폴더(2026-12-02 개편한 조선·화장품·
+인터넷/게임)는 통째로 건너뛴다. 그 폴더 문서는 손으로 관리한다.
 """
 from __future__ import annotations
 import csv, datetime as dt, json, re, sys
@@ -56,6 +59,19 @@ for r in uni:
         MOVED_OUT[r["prev_dir"]].append(r["code"])
 
 DIRNAME = {p.name: p for p in sorted(ROOT.iterdir()) if p.is_dir()}
+
+# '지금 판 + 직전 대비 변화' 구조로 손으로 다시 쓴 업종 폴더는 건드리지 않는다(2026-12-02 개편: 조선·화장품·인터넷/게임).
+# 표지: _시총상위_종목표.md 에 "직전 판…research_archive/blob/…" 줄이 있다. 이 폴더들은 이 스크립트의
+# 08-28 표·시장 상황 블록을 쓰지 않는다. 다시 돌리면 개편 문서가 08-28 숫자로 덮인다.
+_CURATED_RX = re.compile(r"^직전 판.*research_archive/blob/", re.M)
+
+
+def curated(d: str) -> bool:
+    f = DIRNAME[d] / "_시총상위_종목표.md"
+    return f.is_file() and bool(_CURATED_RX.search(f.read_text(encoding="utf-8")))
+
+
+CURATED = {d for d in DIRNAME if curated(d)}
 KOR = {d: d.split("_", 1)[1] for d in DIRNAME}
 
 # ── 서식 ────────────────────────────────────────────────────────────────────
@@ -558,6 +574,9 @@ def main() -> int:
     (ROOT / "_코스피200_유니버스.md").write_text(색인문서(), encoding="utf-8")
     for d in sorted(UNI):
         p, kor, cs = DIRNAME[d], KOR[d], UNI[d]
+        if d in CURATED:
+            print(f"  {d:18} 건너뜀(개편 폴더)")
+            continue
         wi = UROW[cs[0]]["wi26"]
         (p / "_시총상위_종목표.md").write_text(종목표문서(d, cs), encoding="utf-8")
         (p / f"{kor}_코스피200_종목분석.md").write_text(업종문서(d, cs), encoding="utf-8")
@@ -578,7 +597,8 @@ def main() -> int:
         갈아끼우기(p / f"{kor}_기초자료.md", "## 6. 주요 상장 기업", "## 7. ",
                    "### 6-1. 처음 적어 둔 목록", intro, 기업표(cs), tail)
         print(f"  {d:18} {len(cs):3}종목")
-    touched = sum(1 for f in sorted(ROOT.rglob("*.md")) if 시장상황_갱신(f))
+    touched = sum(1 for f in sorted(ROOT.rglob("*.md"))
+                  if f.parent.name not in CURATED and 시장상황_갱신(f))
     print(f"26개 업종 · {len(uni)}종목 · 시장상황 갱신 {touched}개 문서")
     return 0
 

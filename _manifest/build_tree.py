@@ -5,6 +5,9 @@
     python _manifest/build_tree.py            # 폴더 생성 + README 갱신
     python _manifest/build_tree.py --readme   # README만 갱신
     python _manifest/build_tree.py --dry-run  # 무엇이 생기는지만 출력
+    python _manifest/build_tree.py --readme --full  # 머리말까지 통째로(손으로 쓴 절이 사라진다)
+
+README 는 기본으로 색인(BEGIN–END 사이)만 다시 만든다.
 
 분류를 바꾸려면 taxonomy.json만 고치고 다시 돌린다. 스크립트는 손대지 않는다.
 기존 폴더와 문서는 지우지 않는다. 없는 것만 추가한다.
@@ -413,11 +416,16 @@ def build_readme(tax: dict) -> str:
     return "\n".join(out)
 
 
-def write_readme(tax: dict, dry_run: bool = False) -> None:
+def write_readme(tax: dict, dry_run: bool = False, full: bool = False) -> None:
     target = ROOT / "README.md"
-    # README 는 전체가 생성물이다. 일부만 갈아끼우면 분류를 바꿔도 머리말이
-    # 옛 내용 그대로 남아 실제 트리와 어긋난다. 매번 통째로 다시 쓴다.
     content = build_readme(tax)
+    # 기본은 색인(BEGIN–END 사이)만 갈아끼운다. README 머리말에는 손으로 쓴 절
+    # (일괄 현행화 기록 등)이 있어, 통째로 다시 쓰면 그 절이 사라진다(2026-12-03 확인).
+    # 분류(taxonomy)를 바꿔 머리말 표까지 다시 만들 때만 --full 로 통째로 쓴다.
+    cur = target.read_text(encoding="utf-8") if target.exists() else ""
+    if not full and BEGIN in cur and END in cur:
+        new_block = content[content.index(BEGIN):content.index(END) + len(END)]
+        content = cur[:cur.index(BEGIN)] + new_block + cur[cur.index(END) + len(END):]
     if dry_run:
         print(f"  ~ README.md ({len(content)} chars)")
         return
@@ -428,6 +436,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--readme", action="store_true", help="README만 갱신")
     ap.add_argument("--dry-run", action="store_true", help="변경 없이 계획만 출력")
+    ap.add_argument("--full", action="store_true", help="README 머리말까지 통째로 다시 쓴다(손으로 쓴 절이 사라진다)")
     args = ap.parse_args()
 
     tax = load_taxonomy()
@@ -440,7 +449,7 @@ def main() -> int:
         e = prune_empty(tax, dry_run=args.dry_run)
         print(f"빈 폴더 {e}개 {'삭제 예정' if args.dry_run else '삭제'}")
 
-    write_readme(tax, dry_run=args.dry_run)
+    write_readme(tax, dry_run=args.dry_run, full=args.full)
     print(f"README {'갱신 예정' if args.dry_run else '갱신'}")
     return 0
 
