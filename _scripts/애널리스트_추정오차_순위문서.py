@@ -9,6 +9,7 @@
 원장 이름 칸과 이메일이 어긋나는 사람은 ALIAS 로 실제 이름을 붙이고, 그 경우 이름 칸 발간일은 쓰지 않는다.
 """
 import json
+import statistics as st
 import sys
 
 ACTIVE_FROM = "2026-09-01"
@@ -54,7 +55,11 @@ lines = [
     "",
     "> **결론.** 세 업종 모두 영업이익 순위와 매출액 순위가 다르다. 영업이익을 잘 맞힌 사람이 매출액도 잘 맞힌 경우는 조선의 이한결·한승한, 인터넷·게임의 이준호·정의훈·남효지다.",
     "> 화장품은 두 순위가 거의 뒤집힌다. 영업이익 1–2위 권우정·형권훈이 매출액에선 3·5위이고, 영업이익 꼴찌 박현진이 매출액 1위다.",
-    "> 매출액 오차 차이는 대부분 1%p 안이다. 사람을 가르는 것은 영업이익이다.",
+    "> 종합 1위는 조선 한승한(SK), 화장품 권우정(교보), 인터넷·게임 이준호(하나)다.",
+    "> 주의: 화장품은 현역 5명의 매출액 오차가 0.4%p 안에 몰려 있다. 표준화하면 이 작은 차이가 커진다. 박현진(신한)의 종합 2위는 매출액 채점 10건에서 나온 것이라 영업이익 순위(5위)를 함께 본다.",
+    "> 업종마다 종목 난이도가 달라 업종을 섞은 한 줄 순위는 만들지 않았다.",
+    "",
+    "종합 순위 = 영업이익·매출액 동료 대비 오차를 업종 안 현역끼리 각각 표준화(평균 0, 표준편차 1)해 같은 비중으로 평균한 값. 매출 오차는 폭이 좁아 그대로 더하면 영업이익만 반영되기 때문이다.",
     "",
     "## 기준",
     "",
@@ -85,6 +90,24 @@ for sec in op["sectors"]:
     act = {lb for lb, _ in active}
     rank = {m: [lb for lb in sorted(R[m], key=lambda k: R[m][k]["rel_shrunk"]) if lb in act] for m in R}
     lines += [f"## {SECT[sec]}", ""]
+    # 종합: 항목별로 현역끼리 표준화(z)한 동료 대비 오차를 평균. 한 항목만 채점되면 그 항목만.
+    z = {}
+    for m in R:
+        vals = {lb: R[m][lb]["rel_shrunk"] for lb in rank[m]}
+        mu, sd = st.mean(vals.values()), (st.pstdev(vals.values()) or 1.0)
+        z[m] = {lb: (v - mu) / sd for lb, v in vals.items()}
+    comb = {lb: st.mean([z[m][lb] for m in z if lb in z[m]]) for lb in act}
+    lines += ["### 종합 순위", "",
+              "| 종합 | 애널리스트 | 증권사 | 종합 점수 | 영업이익 순위 (동료 대비) | 매출액 순위 (동료 대비) | 채점 건수 영업이익/매출액 |",
+              "|---:|---|---|---:|---|---|---|"]
+    for i, lb in enumerate(sorted(comb, key=lambda k: comb[k]), 1):
+        cells = []
+        for m in ("op", "rev"):
+            cells.append(f"{rank[m].index(lb) + 1}위 ({fmt_rel(R[m][lb]['rel_shrunk'])})" if lb in rank[m] else "채점 부족")
+        firm = (R["op"].get(lb) or R["rev"].get(lb))["firm"]
+        ns = "/".join(str(R[m][lb]["n"]) if lb in R[m] else "—" for m in ("op", "rev"))
+        lines.append(f"| {i} | {who(lb)[0]} | {firm} | {comb[lb]:+.2f} | {cells[0]} | {cells[1]} | {ns} |")
+    lines += ["", "종합 점수는 낮을수록 정확하다. 0은 이 업종 현역 평균이다.", ""]
     for m, title in (("op", "영업이익"), ("rev", "매출액")):
         lines += [f"### {title} 오차 순위", "",
                   "| 순위 | 애널리스트 | 증권사 | 동료 대비 오차 | 오차 중앙값 | 동료보다 정확했던 비율 | 채점 건수 | 분기 수 | 다른 항목 순위 |",
