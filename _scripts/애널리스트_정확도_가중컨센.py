@@ -10,7 +10,10 @@
   분기 영업이익 추정(report_estimates: metric=op_income, kind=Q, 기간 접미사 E/F). 'P'(잠정)·접미사 없음은 실적이라 뺀다.
   정답은 DART 분기 실적(dart_fin_quarterly, 연결 우선, 4Q 는 연간−3분기 역산).
 ■ 어떤 추정을 쓰나
-  분기말 92일 전 ~ 분기말 30일 후(프리뷰 시즌, 대부분 잠정실적 전)에 나온 것 중 애널리스트별 마지막 1건.
+  분기말 92일 전부터 그 분기 실적 발표일 전날까지 나온 것 중 애널리스트별 마지막 1건.
+  발표일 = 다음 중 가장 이른 날: DART 잠정실적(dart_prelim)·정기보고(dart_fin_reported) 접수일,
+  그 분기를 실적(A·P)으로 적은 리포트의 최초 발간일(분기말 이후). 셋 다 없으면 분기말 30일 후를 마감으로 쓴다.
+  (12-02 수정: 예전엔 분기말 30일 후로만 잘라, 23–28일에 발표하는 조선사 리뷰의 E 표기 숫자가 추정으로 채점됐다.)
 ■ 단위
   리포트마다 억/십억/조 단위가 섞이고 라벨이 틀린 행도 있다. 같은 리포트(source_id)에 적힌 과거 분기 실적 행을
   DART 와 맞춰 10의 거듭제곱 보정값을 리포트별로 정한다. 실적 행이 없으면 unit 라벨을 믿는다.
@@ -144,6 +147,17 @@ def short(f):
     return (f or "").replace("투자증권", "").replace("증권", "") or None
 
 
+# ── 실적 발표일(DART 접수일): (ticker, 분기말) -> date
+ANN_DART = {}
+for _q in ("select ticker, period_end, min(known_from) from dart_prelim group by 1, 2",
+           "select ticker, period_end, min(known_from) from dart_fin_reported group by 1, 2"):
+    for _t, _pe, _k in c.execute(_q).fetchall():
+        if _k is None:
+            continue
+        _k = _k.date() if hasattr(_k, "date") else _k
+        _key = (_t, _pe.date() if hasattr(_pe, "date") else _pe)
+        ANN_DART[_key] = min(ANN_DART.get(_key, _k), _k)
+
 result = {"params": vars(A), "generated": dt.datetime.now().isoformat(timespec="seconds"), "sectors": {}}
 
 for sec, uni in U.items():
@@ -193,6 +207,17 @@ for sec, uni in U.items():
             dropped += 1
             continue
         est.append((t, k[0], pub, ident(an, em), short(firm), val, sid))
+    # ── 실적 발표일: DART 접수일과 '그 분기를 실적(A·P)으로 적은 리포트' 최초 발간일 중 이른 날
+    ann = {}
+    for sid, t, per, v, unit, pub, *_r in rows:
+        k = qkey(per)
+        if k and k[1] in ("A", "P") and pub > qend(k[0]):
+            ann[(t, k[0])] = min(ann.get((t, k[0]), pub), pub)
+    for (t, q) in list(act):
+        d0 = ANN_DART.get((t, qend(q)))
+        if d0:
+            ann[(t, q)] = min(ann.get((t, q), d0), d0)
+    n_post = 0
     # ── 채점 이벤트: (ticker, q) 별 애널리스트 마지막 프리뷰 추정
     events = defaultdict(dict)   # (t,q) -> {analyst: (ape, firm, pub, val)}
     for t, q, pub, an, firm, val, sid in est:
@@ -200,6 +225,9 @@ for sec, uni in U.items():
             continue
         e = qend(q)
         if not (e - dt.timedelta(days=92) <= pub <= e + dt.timedelta(days=30)):
+            continue
+        if (t, q) in ann and pub >= ann[(t, q)]:
+            n_post += 1   # 실적 발표 당일·이후 = 리뷰 숫자
             continue
         prev = events[(t, q)].get(an)
         if prev and prev[2] >= pub:
@@ -355,10 +383,10 @@ for sec, uni in U.items():
         stocks[t] = rec
 
     result["sectors"][sec] = dict(
-        universe=len(T), est_rows=len(est), dropped_unit=dropped, events=len(events),
+        universe=len(T), est_rows=len(est), dropped_unit=dropped, dropped_post_release=n_post, events=len(events),
         scored_events=sum(1 for d in events.values() if len(d) >= 3), rated=len(scores),
         ranking=[dict(analyst=an, **s) for an, s in ranked], top=top, backtest=summ, persistence=persist, stocks=stocks)
-    print(f"[{sec}] 유니버스 {len(T)} · 추정행 {len(est)} (단위 탈락 {dropped}) · 이벤트 {len(events)} · 순위권 {len(scores)}명 · 상위 {top}")
+    print(f"[{sec}] 유니버스 {len(T)} · 추정행 {len(est)} (단위 탈락 {dropped} · 발표 후 제외 {n_post}) · 이벤트 {len(events)} · 순위권 {len(scores)}명 · 상위 {top}")
     if persist:
         print(f"   지속성: 전·후반 모두 채점 {persist['n']}명 · 순위상관 {persist['spearman']:+.2f} · 상위3 겹침 {persist['top3_overlap']}/3")
     if summ:
