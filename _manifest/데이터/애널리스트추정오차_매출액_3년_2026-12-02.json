@@ -1,0 +1,3125 @@
+{
+ "params": {
+  "universe": "애널리스트정확도_유니버스.json",
+  "out": "/tmp/rank3y_revenue.json",
+  "top": 3,
+  "w_top": 2.0,
+  "w_rest": 1.0,
+  "asof": "2026-12-02",
+  "target": "4Q26",
+  "cur_days": 35,
+  "min_events": 6,
+  "min_quarters": 3,
+  "metric": "revenue",
+  "qfrom": "4Q23",
+  "exclude": "214150,336570,214450,145020,290650,086900,489460",
+  "shrink": 10.0
+ },
+ "generated": "2026-12-02T17:26:15",
+ "sectors": {
+  "조선": {
+   "universe": 30,
+   "est_rows": 2152,
+   "dropped_unit": 0,
+   "dropped_post_release": 19,
+   "events": 108,
+   "scored_events": 47,
+   "rated": 9,
+   "ranking": [
+    {
+     "analyst": "이한결",
+     "rel": -0.017830030331978726,
+     "rel_shrunk": -0.01168174401060675,
+     "ape_med": 0.022048380067156488,
+     "n": 19,
+     "quarters": 7,
+     "beat": 0.7894736842105263,
+     "firm": "키움",
+     "tickers": [
+      "009540",
+      "010140",
+      "042660",
+      "329180"
+     ],
+     "last_pub": "2026-11-01",
+     "last_firm": "키움"
+    },
+    {
+     "analyst": "고서영",
+     "rel": -0.007726120526850137,
+     "rel_shrunk": -0.00634645614705547,
+     "ape_med": 0.02342669139171031,
+     "n": 46,
+     "quarters": 12,
+     "beat": 0.5869565217391305,
+     "firm": "SK",
+     "tickers": [
+      "009540",
+      "010140",
+      "042660",
+      "082740",
+      "329180",
+      "443060"
+     ],
+     "last_pub": "2026-11-02",
+     "last_firm": "SK"
+    },
+    {
+     "analyst": "배기연",
+     "rel": 0.003647143784838023,
+     "rel_shrunk": 0.0027119787118026323,
+     "ape_med": 0.04278531292337984,
+     "n": 29,
+     "quarters": 9,
+     "beat": 0.4482758620689655,
+     "firm": "메리츠",
+     "tickers": [
+      "009540",
+      "010140",
+      "042660",
+      "082740",
+      "329180",
+      "443060"
+     ],
+     "last_pub": "2026-10-29",
+     "last_firm": "메리츠"
+    },
+    {
+     "analyst": "오지훈",
+     "rel": 0.007349148555665477,
+     "rel_shrunk": 0.003849554005348583,
+     "ape_med": 0.037280451186178676,
+     "n": 11,
+     "quarters": 6,
+     "beat": 0.36363636363636365,
+     "firm": "IBK",
+     "tickers": [
+      "010140",
+      "042660",
+      "329180"
+     ],
+     "last_pub": "2026-05-26",
+     "last_firm": "IBK"
+    },
+    {
+     "analyst": "위경재",
+     "rel": 0.011218724142482706,
+     "rel_shrunk": 0.004207021553431015,
+     "ape_med": 0.05948681322091526,
+     "n": 6,
+     "quarters": 3,
+     "beat": 0.3333333333333333,
+     "firm": "하나",
+     "tickers": [
+      "010140",
+      "042660",
+      "329180"
+     ],
+     "last_pub": "2025-02-06",
+     "last_firm": "하나"
+    },
+    {
+     "analyst": "이지니",
+     "rel": 0.014335676500774398,
+     "rel_shrunk": 0.009215792036212114,
+     "ape_med": 0.07543599949425797,
+     "n": 18,
+     "quarters": 7,
+     "beat": 0.3333333333333333,
+     "firm": "대신",
+     "tickers": [
+      "010140",
+      "042660",
+      "329180",
+      "443060"
+     ],
+     "last_pub": "2026-11-03",
+     "last_firm": "대신"
+    },
+    {
+     "analyst": "변용진(yongjin.byun)",
+     "rel": 0.01665522827541849,
+     "rel_shrunk": 0.012384656922747083,
+     "ape_med": 0.07011337809045685,
+     "n": 29,
+     "quarters": 11,
+     "beat": 0.13793103448275862,
+     "firm": "iM",
+     "tickers": [
+      "010140",
+      "042660",
+      "082740",
+      "329180"
+     ],
+     "last_pub": "2026-11-09",
+     "last_firm": "iM"
+    },
+    {
+     "analyst": "양승윤",
+     "rel": 0.03267896075764689,
+     "rel_shrunk": 0.014523982558954172,
+     "ape_med": 0.08205797645967691,
+     "n": 8,
+     "quarters": 6,
+     "beat": 0.125,
+     "firm": "유진",
+     "tickers": [
+      "010140",
+      "042660",
+      "329180"
+     ],
+     "last_pub": "2026-10-29",
+     "last_firm": "유진"
+    },
+    {
+     "analyst": "안유동",
+     "rel": 0.04233202617330316,
+     "rel_shrunk": 0.029504139454120386,
+     "ape_med": 0.039698315295185985,
+     "n": 23,
+     "quarters": 8,
+     "beat": 0.43478260869565216,
+     "firm": "교보",
+     "tickers": [
+      "009540",
+      "010140",
+      "042660",
+      "329180"
+     ],
+     "last_pub": "2025-07-07",
+     "last_firm": "교보"
+    }
+   ],
+   "top": [
+    "이한결",
+    "고서영",
+    "배기연"
+   ],
+   "backtest": {
+    "ape_eq": {
+     "mean": 0.0503730505887499,
+     "median": 0.039978930465011275
+    },
+    "ape_med": {
+     "mean": 0.04649621998235284,
+     "median": 0.03043138669928035
+    },
+    "ape_wmed": {
+     "mean": 0.0443709951980742,
+     "median": 0.030235246655905212
+    },
+    "ape_w": {
+     "mean": 0.0477756447958831,
+     "median": 0.03320767711513289
+    },
+    "ape_w3": {
+     "mean": 0.046494686857064066,
+     "median": 0.031528765260999674
+    },
+    "ape_cont": {
+     "mean": 0.0482617865975754,
+     "median": 0.03994314171814459
+    },
+    "ape_top": {
+     "mean": 0.04281222077134062,
+     "median": 0.028638047356897484
+    },
+    "n_groups": 37,
+    "w_beats_eq": 0.6486486486486487,
+    "w_ties_eq": 0.05405405405405406,
+    "cont_beats_eq": 0.7027027027027027,
+    "wmed_beats_med": 0.43243243243243246,
+    "wmed_loses_med": 0.1891891891891892,
+    "by_quarter": {
+     "3Q24": {
+      "n": 5,
+      "eq": 0.07220372243159698,
+      "w": 0.06879303674532634
+     },
+     "4Q24": {
+      "n": 4,
+      "eq": 0.06389542452724033,
+      "w": 0.061097160264774124
+     },
+     "1Q25": {
+      "n": 3,
+      "eq": 0.029053987449901144,
+      "w": 0.027183450692210745
+     },
+     "2Q25": {
+      "n": 4,
+      "eq": 0.011087374654257676,
+      "w": 0.011120859162663352
+     },
+     "3Q25": {
+      "n": 3,
+      "eq": 0.06821961370214519,
+      "w": 0.06330164679790704
+     },
+     "4Q25": {
+      "n": 5,
+      "eq": 0.04147260517268596,
+      "w": 0.041936442320155955
+     },
+     "1Q26": {
+      "n": 3,
+      "eq": 0.044621697804979196,
+      "w": 0.03842614167738432
+     },
+     "2Q26": {
+      "n": 6,
+      "eq": 0.07436823433329393,
+      "w": 0.07167980325522628
+     },
+     "3Q26": {
+      "n": 4,
+      "eq": 0.03089868354137486,
+      "w": 0.027091711844162297
+     }
+    }
+   },
+   "persistence": null,
+   "stocks": {
+    "0008Z0": {
+     "name": "에스엔시스",
+     "naver_cons": 420.0,
+     "estimates": [
+      {
+       "analyst": "이동헌(leews307)",
+       "val": 420.0,
+       "firm": "신한",
+       "pub": "2026-11-23",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 420.0,
+     "median": 420.0,
+     "w_mean": 420.0,
+     "n": 1,
+     "n_top": 0
+    },
+    "009540": {
+     "name": "HD한국조선해양",
+     "naver_cons": 89833.0,
+     "estimates": [
+      {
+       "analyst": "고서영",
+       "val": 91260.0,
+       "firm": "SK",
+       "pub": "2026-10-29",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "장성호",
+       "val": 85780.0,
+       "firm": "IBK",
+       "pub": "2026-10-29",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "이한결",
+       "val": 93373.0,
+       "firm": "키움",
+       "pub": "2026-10-29",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": null,
+       "val": 91970.0,
+       "firm": "DS",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 90595.75,
+     "median": 91615.0,
+     "w_mean": 91169.33333333333,
+     "n": 4,
+     "n_top": 2,
+     "tp_eq": 455000.0,
+     "tp_w": 460000.0,
+     "tp_n": 4,
+     "tp_top": [
+      {
+       "analyst": "이한결",
+       "tp": 530000.0,
+       "date": "2026-10-29",
+       "firm": "키움"
+      },
+      {
+       "analyst": "고서영",
+       "tp": 410000.0,
+       "date": "2026-10-29",
+       "firm": "SK"
+      }
+     ]
+    },
+    "010140": {
+     "name": "삼성중공업",
+     "naver_cons": 34812.0,
+     "estimates": [
+      {
+       "analyst": "변용진(yongjin.byun)",
+       "val": 35347.0,
+       "firm": "iM",
+       "pub": "2026-10-30",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "고서영",
+       "val": 35230.0,
+       "firm": "SK",
+       "pub": "2026-10-30",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이지니",
+       "val": 34000.0,
+       "firm": "대신",
+       "pub": "2026-10-30",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "이한결",
+       "val": 35695.0,
+       "firm": "키움",
+       "pub": "2026-10-30",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "장성호",
+       "val": 36040.0,
+       "firm": "IBK",
+       "pub": "2026-10-30",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 35920.0,
+       "firm": "유안타",
+       "pub": "2026-10-30",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 35372.0,
+     "median": 35521.0,
+     "w_mean": 35394.625,
+     "n": 6,
+     "n_top": 2,
+     "tp_eq": 27571.428571428572,
+     "tp_w": 28222.222222222223,
+     "tp_n": 7,
+     "tp_top": [
+      {
+       "analyst": "이한결",
+       "tp": 34000.0,
+       "date": "2026-10-30",
+       "firm": "키움"
+      },
+      {
+       "analyst": "고서영",
+       "tp": 27000.0,
+       "date": "2026-10-30",
+       "firm": "SK"
+      }
+     ]
+    },
+    "017960": {
+     "name": "한국카본",
+     "naver_cons": 2464.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 2610.0,
+       "firm": "DS",
+       "pub": "2026-11-18",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 2610.0,
+     "median": 2610.0,
+     "w_mean": 2610.0,
+     "n": 1,
+     "n_top": 0
+    },
+    "042660": {
+     "name": "한화오션",
+     "naver_cons": 36597.0,
+     "estimates": [
+      {
+       "analyst": "변용진(yongjin.byun)",
+       "val": 35570.0,
+       "firm": "iM",
+       "pub": "2026-10-28",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "고서영",
+       "val": 37010.0,
+       "firm": "SK",
+       "pub": "2026-10-28",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "양승윤",
+       "val": 36390.0,
+       "firm": "유진",
+       "pub": "2026-10-28",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 35180.0,
+       "firm": "LS",
+       "pub": "2026-10-28",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 38150.0,
+       "firm": "DS",
+       "pub": "2026-10-28",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "장성호",
+       "val": 35410.0,
+       "firm": "IBK",
+       "pub": "2026-10-28",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "이동헌(ldh)",
+       "val": 34760.0,
+       "firm": "신한",
+       "pub": "2026-10-28",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "이지니",
+       "val": 37160.0,
+       "firm": "대신",
+       "pub": "2026-11-03",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 36203.75,
+     "median": 35980.0,
+     "w_mean": 36293.333333333336,
+     "n": 8,
+     "n_top": 1,
+     "tp_eq": 97000.0,
+     "tp_w": 98666.66666666667,
+     "tp_n": 7,
+     "tp_top": [
+      {
+       "analyst": "고서영",
+       "tp": 90000.0,
+       "date": "2026-10-28",
+       "firm": "SK"
+      },
+      {
+       "analyst": "이한결",
+       "tp": 119000.0,
+       "date": "2026-10-19",
+       "firm": "키움"
+      }
+     ]
+    },
+    "071970": {
+     "name": "HD현대마린엔진",
+     "naver_cons": 1783.0,
+     "estimates": [
+      {
+       "analyst": "고서영",
+       "val": 1546.0,
+       "firm": "SK",
+       "pub": "2026-10-29",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": null,
+       "val": 1980.0,
+       "firm": "DS",
+       "pub": "2026-10-29",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 1763.0,
+     "median": 1763.0,
+     "w_mean": 1690.6666666666667,
+     "n": 2,
+     "n_top": 1,
+     "tp_eq": 70000.0,
+     "tp_w": 70000.0,
+     "tp_n": 1,
+     "tp_top": [
+      {
+       "analyst": "고서영",
+       "tp": 70000.0,
+       "date": "2026-10-29",
+       "firm": "SK"
+      }
+     ]
+    },
+    "082740": {
+     "name": "한화엔진",
+     "naver_cons": 4410.0,
+     "estimates": [
+      {
+       "analyst": "변용진(yongjin.byun)",
+       "val": 4425.0,
+       "firm": "iM",
+       "pub": "2026-11-09",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 4425.0,
+     "median": 4425.0,
+     "w_mean": 4425.0,
+     "n": 1,
+     "n_top": 0,
+     "tp_eq": 68000.0,
+     "tp_w": 69750.0,
+     "tp_n": 3,
+     "tp_top": [
+      {
+       "analyst": "고서영",
+       "tp": 75000.0,
+       "date": "2026-10-15",
+       "firm": "SK"
+      }
+     ]
+    },
+    "101930": {
+     "name": "인화정공",
+     "naver_cons": 449.0,
+     "estimates": [
+      {
+       "analyst": "이동헌(leews307)",
+       "val": 449.0,
+       "firm": "신한",
+       "pub": "2026-11-24",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 449.0,
+     "median": 449.0,
+     "w_mean": 449.0,
+     "n": 1,
+     "n_top": 0
+    },
+    "108380": {
+     "name": "대양전기공업",
+     "naver_cons": 665.0,
+     "estimates": [
+      {
+       "analyst": "정홍식",
+       "val": 665.0,
+       "firm": "LS",
+       "pub": "2026-11-17",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 665.0,
+     "median": 665.0,
+     "w_mean": 665.0,
+     "n": 1,
+     "n_top": 0,
+     "tp_eq": 25000.0,
+     "tp_w": 25000.0,
+     "tp_n": 1,
+     "tp_top": []
+    },
+    "267250": {
+     "name": "HD현대",
+     "naver_cons": 210480.0,
+     "estimates": [
+      {
+       "analyst": "이경연",
+       "val": 215280.0,
+       "firm": "대신",
+       "pub": "2026-10-29",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 215280.0,
+     "median": 215280.0,
+     "w_mean": 215280.0,
+     "n": 1,
+     "n_top": 0,
+     "tp_eq": 210000.0,
+     "tp_w": 210000.0,
+     "tp_n": 2,
+     "tp_top": []
+    },
+    "329180": {
+     "name": "HD현대중공업",
+     "naver_cons": 63677.0,
+     "estimates": [
+      {
+       "analyst": "이한결",
+       "val": 65754.0,
+       "firm": "키움",
+       "pub": "2026-10-29",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "양승윤",
+       "val": 61310.0,
+       "firm": "유진",
+       "pub": "2026-10-29",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "장성호",
+       "val": 60150.0,
+       "firm": "IBK",
+       "pub": "2026-10-29",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 63110.0,
+       "firm": "DS",
+       "pub": "2026-10-29",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "고서영",
+       "val": 64780.0,
+       "firm": "SK",
+       "pub": "2026-10-29",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "변용진(yongjin.byun)",
+       "val": 62671.0,
+       "firm": "iM",
+       "pub": "2026-10-29",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "이지니",
+       "val": 68100.0,
+       "firm": "대신",
+       "pub": "2026-10-29",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 63696.42857142857,
+     "median": 63110.0,
+     "w_mean": 64045.444444444445,
+     "n": 7,
+     "n_top": 2,
+     "tp_eq": 601250.0,
+     "tp_w": 617000.0,
+     "tp_n": 8,
+     "tp_top": [
+      {
+       "analyst": "이한결",
+       "tp": 720000.0,
+       "date": "2026-10-29",
+       "firm": "키움"
+      },
+      {
+       "analyst": "고서영",
+       "tp": 640000.0,
+       "date": "2026-10-29",
+       "firm": "SK"
+      }
+     ]
+    },
+    "439260": {
+     "name": "대한조선",
+     "naver_cons": 3640.0,
+     "estimates": [
+      {
+       "analyst": "장성호",
+       "val": 3730.0,
+       "firm": "IBK",
+       "pub": "2026-11-18",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 3710.0,
+       "firm": "LS",
+       "pub": "2026-11-13",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 3720.0,
+     "median": 3720.0,
+     "w_mean": 3720.0,
+     "n": 2,
+     "n_top": 0,
+     "tp_eq": 48000.0,
+     "tp_w": 48000.0,
+     "tp_n": 1,
+     "tp_top": []
+    },
+    "443060": {
+     "name": "HD현대마린솔루션",
+     "naver_cons": 6390.0,
+     "estimates": [],
+     "tp_eq": 265000.0,
+     "tp_w": 270000.0,
+     "tp_n": 2,
+     "tp_top": [
+      {
+       "analyst": "고서영",
+       "tp": 280000.0,
+       "date": "2026-10-27",
+       "firm": "SK"
+      }
+     ]
+    }
+   }
+  },
+  "화장품": {
+   "universe": 65,
+   "est_rows": 2222,
+   "dropped_unit": 1,
+   "dropped_post_release": 2,
+   "events": 133,
+   "scored_events": 63,
+   "rated": 9,
+   "ranking": [
+    {
+     "analyst": "박현진",
+     "rel": -0.00840672099020817,
+     "rel_shrunk": -0.004203360495104085,
+     "ape_med": 0.04068454865303943,
+     "n": 10,
+     "quarters": 10,
+     "beat": 0.5,
+     "firm": "신한",
+     "tickers": [
+      "278470"
+     ],
+     "last_pub": "2026-11-27",
+     "last_firm": "신한"
+    },
+    {
+     "analyst": "경민정(songyi.bae)",
+     "rel": -0.005043438772352086,
+     "rel_shrunk": -0.003026063263411252,
+     "ape_med": 0.04746063581645796,
+     "n": 15,
+     "quarters": 8,
+     "beat": 0.6666666666666666,
+     "firm": "미래에셋",
+     "tickers": [
+      "051900",
+      "090430",
+      "161890",
+      "192820",
+      "241710",
+      "278470"
+     ],
+     "last_pub": "2026-05-11",
+     "last_firm": "미래에셋"
+    },
+    {
+     "analyst": "이해니",
+     "rel": -0.0016905433022840256,
+     "rel_shrunk": -0.0011270288681893502,
+     "ape_med": 0.03127708415740315,
+     "n": 20,
+     "quarters": 6,
+     "beat": 0.55,
+     "firm": "유진",
+     "tickers": [
+      "051900",
+      "090430",
+      "161890",
+      "192820",
+      "278470",
+      "483650"
+     ],
+     "last_pub": "2026-11-12",
+     "last_firm": "유진"
+    },
+    {
+     "analyst": "권우정",
+     "rel": -0.0012761725822412096,
+     "rel_shrunk": -0.0010398443262706152,
+     "ape_med": 0.030465960918831556,
+     "n": 44,
+     "quarters": 9,
+     "beat": 0.38636363636363635,
+     "firm": "교보",
+     "tickers": [
+      "051900",
+      "090430",
+      "161890",
+      "192820",
+      "241710",
+      "251970",
+      "257720",
+      "278470",
+      "483650"
+     ],
+     "last_pub": "2026-11-27",
+     "last_firm": "교보"
+    },
+    {
+     "analyst": "한유정(yujung.han)",
+     "rel": -0.0004917381083541252,
+     "rel_shrunk": -0.0004124255102324921,
+     "ape_med": 0.03997657897246194,
+     "n": 52,
+     "quarters": 11,
+     "beat": 0.40384615384615385,
+     "firm": "한화",
+     "tickers": [
+      "051900",
+      "090430",
+      "161890",
+      "192820",
+      "237880",
+      "241710",
+      "251970",
+      "257720",
+      "278470",
+      "483650"
+     ],
+     "last_pub": "2026-11-30",
+     "last_firm": "한화"
+    },
+    {
+     "analyst": "형권훈",
+     "rel": 0.00044498983915347947,
+     "rel_shrunk": 0.00030144472974913124,
+     "ape_med": 0.028296771247462712,
+     "n": 21,
+     "quarters": 5,
+     "beat": 0.42857142857142855,
+     "firm": "SK",
+     "tickers": [
+      "090430",
+      "161890",
+      "192820",
+      "257720",
+      "278470"
+     ],
+     "last_pub": "2026-11-27",
+     "last_firm": "SK"
+    },
+    {
+     "analyst": "정한솔(hansol.jung)",
+     "rel": 0.0039827041028469585,
+     "rel_shrunk": 0.0026551360685646386,
+     "ape_med": 0.023301549891366423,
+     "n": 20,
+     "quarters": 6,
+     "beat": 0.55,
+     "firm": "대신",
+     "tickers": [
+      "051900",
+      "090430",
+      "161890",
+      "192820",
+      "241710"
+     ],
+     "last_pub": "2025-12-24",
+     "last_firm": "대신"
+    },
+    {
+     "analyst": "조소정",
+     "rel": 0.008599609001859763,
+     "rel_shrunk": 0.005993666880084078,
+     "ape_med": 0.04976027634015943,
+     "n": 23,
+     "quarters": 5,
+     "beat": 0.391304347826087,
+     "firm": "키움",
+     "tickers": [
+      "051900",
+      "090430",
+      "161890",
+      "192820",
+      "237880",
+      "241710",
+      "278470"
+     ],
+     "last_pub": "2026-02-09",
+     "last_firm": "키움"
+    },
+    {
+     "analyst": "하누리",
+     "rel": 0.08066585635846184,
+     "rel_shrunk": 0.0483995138150771,
+     "ape_med": 0.042785264146135295,
+     "n": 15,
+     "quarters": 4,
+     "beat": 0.3333333333333333,
+     "firm": "메리츠",
+     "tickers": [
+      "051900",
+      "090430",
+      "161890",
+      "192820",
+      "237880",
+      "241710"
+     ],
+     "last_pub": "2024-08-12",
+     "last_firm": "메리츠"
+    }
+   ],
+   "top": [
+    "박현진",
+    "경민정(songyi.bae)",
+    "이해니"
+   ],
+   "backtest": {
+    "ape_eq": {
+     "mean": 0.05250021481566738,
+     "median": 0.03679815490031796
+    },
+    "ape_med": {
+     "mean": 0.04947598696269606,
+     "median": 0.034863043207500985
+    },
+    "ape_wmed": {
+     "mean": 0.050927485914331216,
+     "median": 0.034863043207500985
+    },
+    "ape_w": {
+     "mean": 0.05316119201754831,
+     "median": 0.03442228370670145
+    },
+    "ape_w3": {
+     "mean": 0.05378822243937966,
+     "median": 0.0353006702751337
+    },
+    "ape_cont": {
+     "mean": 0.05314286215193412,
+     "median": 0.036588418847134756
+    },
+    "ape_top": {
+     "mean": 0.05915978649131716,
+     "median": 0.042785264146135295
+    },
+    "n_groups": 49,
+    "w_beats_eq": 0.4897959183673469,
+    "w_ties_eq": 0.02040816326530612,
+    "cont_beats_eq": 0.4897959183673469,
+    "wmed_beats_med": 0.30612244897959184,
+    "wmed_loses_med": 0.40816326530612246,
+    "by_quarter": {
+     "3Q24": {
+      "n": 4,
+      "eq": 0.03743286354116526,
+      "w": 0.042075930480031096
+     },
+     "4Q24": {
+      "n": 6,
+      "eq": 0.07402975814083589,
+      "w": 0.075613630858348
+     },
+     "1Q25": {
+      "n": 3,
+      "eq": 0.07729333099333019,
+      "w": 0.07353836645706346
+     },
+     "2Q25": {
+      "n": 5,
+      "eq": 0.05728127245408439,
+      "w": 0.05699777037860415
+     },
+     "3Q25": {
+      "n": 6,
+      "eq": 0.05455627452594025,
+      "w": 0.05511943012393715
+     },
+     "4Q25": {
+      "n": 5,
+      "eq": 0.05478284551235653,
+      "w": 0.05485750825874369
+     },
+     "1Q26": {
+      "n": 3,
+      "eq": 0.013901124106512251,
+      "w": 0.010768605347178509
+     },
+     "2Q26": {
+      "n": 8,
+      "eq": 0.04945015479797028,
+      "w": 0.05061659231761328
+     },
+     "3Q26": {
+      "n": 9,
+      "eq": 0.046861964698543285,
+      "w": 0.048340697100628945
+     }
+    }
+   },
+   "persistence": null,
+   "stocks": {
+    "0015N0": {
+     "name": "아로마티카",
+     "naver_cons": null,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 203.0,
+       "firm": "유진",
+       "pub": "2026-12-02",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "최승환",
+       "val": 202.0,
+       "firm": "신한",
+       "pub": "2026-12-01",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 202.5,
+     "median": 202.5,
+     "w_mean": 202.5,
+     "n": 2,
+     "n_top": 0
+    },
+    "051900": {
+     "name": "LG생활건강",
+     "naver_cons": 14725.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 14963.0,
+       "firm": "LS",
+       "pub": "2026-11-04",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 15080.0,
+       "firm": "메리츠",
+       "pub": "2026-11-04",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "박종대(forsword)",
+       "val": 14976.0,
+       "firm": "하나",
+       "pub": "2026-11-04",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 13770.0,
+       "firm": "키움",
+       "pub": "2026-11-04",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "한유정(yujung.han)",
+       "val": 15070.0,
+       "firm": "한화",
+       "pub": "2026-11-04",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "경민정(seeun.jo)",
+       "val": 14214.0,
+       "firm": "미래에셋",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 14678.833333333334,
+     "median": 14969.5,
+     "w_mean": 14678.833333333334,
+     "n": 6,
+     "n_top": 0,
+     "tp_eq": 309000.0,
+     "tp_w": 313333.3333333333,
+     "tp_n": 5,
+     "tp_top": [
+      {
+       "analyst": "박현진",
+       "tp": 335000.0,
+       "date": "2026-11-04",
+       "firm": "신한"
+      }
+     ]
+    },
+    "090430": {
+     "name": "아모레퍼시픽",
+     "naver_cons": 12906.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 12930.0,
+       "firm": "유안타",
+       "pub": "2026-11-02",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "경민정(seeun.jo)",
+       "val": 12972.0,
+       "firm": "미래에셋",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "한유정(yujung.han)",
+       "val": 12870.0,
+       "firm": "한화",
+       "pub": "2026-11-30",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "박종대(jsyang)",
+       "val": 12923.0,
+       "firm": "하나",
+       "pub": "2026-10-30",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "형권훈",
+       "val": 12870.0,
+       "firm": "SK",
+       "pub": "2026-10-30",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 12878.0,
+       "firm": "IBK",
+       "pub": "2026-10-30",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "권우정",
+       "val": 12977.0,
+       "firm": "교보",
+       "pub": "2026-10-30",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 12732.0,
+       "firm": "메리츠",
+       "pub": "2026-10-30",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 12782.0,
+       "firm": "키움",
+       "pub": "2026-10-30",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 12881.555555555555,
+     "median": 12878.0,
+     "w_mean": 12881.555555555555,
+     "n": 9,
+     "n_top": 0,
+     "tp_eq": 187222.22222222222,
+     "tp_w": 188181.81818181818,
+     "tp_n": 9,
+     "tp_top": [
+      {
+       "analyst": "이해니",
+       "tp": 190000.0,
+       "date": "2026-09-14",
+       "firm": "유진"
+      },
+      {
+       "analyst": "박현진",
+       "tp": 195000.0,
+       "date": "2026-10-30",
+       "firm": "신한"
+      }
+     ]
+    },
+    "092730": {
+     "name": "네오팜",
+     "naver_cons": 458.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 456.0,
+       "firm": "LS",
+       "pub": "2026-11-10",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 456.0,
+     "median": 456.0,
+     "w_mean": 456.0,
+     "n": 1,
+     "n_top": 0
+    },
+    "161890": {
+     "name": "한국콜마",
+     "naver_cons": 7959.0,
+     "estimates": [
+      {
+       "analyst": "한유정(yujung.han)",
+       "val": 7920.0,
+       "firm": "한화",
+       "pub": "2026-11-30",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 7839.0,
+       "firm": "키움",
+       "pub": "2026-11-09",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "권우정",
+       "val": 7734.0,
+       "firm": "교보",
+       "pub": "2026-11-09",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "형권훈",
+       "val": 7950.0,
+       "firm": "SK",
+       "pub": "2026-11-09",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "이해니",
+       "val": 7898.0,
+       "firm": "유진",
+       "pub": "2026-11-09",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "박종대(forsword)",
+       "val": 8313.0,
+       "firm": "하나",
+       "pub": "2026-11-09",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 7820.0,
+       "firm": "유안타",
+       "pub": "2026-11-09",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 8127.0,
+       "firm": "메리츠",
+       "pub": "2026-11-09",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "경민정(seeun.jo)",
+       "val": 7852.0,
+       "firm": "미래에셋",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "정한솔(dahee.kim)",
+       "val": 7934.0,
+       "firm": "대신",
+       "pub": "2026-12-01",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 7938.7,
+     "median": 7909.0,
+     "w_mean": 7935.0,
+     "n": 10,
+     "n_top": 1,
+     "tp_eq": 159750.0,
+     "tp_w": 160100.0,
+     "tp_n": 8,
+     "tp_top": [
+      {
+       "analyst": "박현진",
+       "tp": 153000.0,
+       "date": "2026-11-09",
+       "firm": "신한"
+      },
+      {
+       "analyst": "이해니",
+       "tp": 170000.0,
+       "date": "2026-11-09",
+       "firm": "유진"
+      }
+     ]
+    },
+    "192820": {
+     "name": "코스맥스",
+     "naver_cons": 8677.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 7471.0,
+       "firm": "유안타",
+       "pub": "2026-11-02",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "권우정",
+       "val": 8503.0,
+       "firm": "교보",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "이해니",
+       "val": 8490.0,
+       "firm": "유진",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "박종대(forsword)",
+       "val": 8936.0,
+       "firm": "하나",
+       "pub": "2026-11-12",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 8177.0,
+       "firm": "메리츠",
+       "pub": "2026-11-12",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "형권훈",
+       "val": 8820.0,
+       "firm": "SK",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 8427.0,
+       "firm": "키움",
+       "pub": "2026-11-12",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "한유정(yujung.han)",
+       "val": 8780.0,
+       "firm": "한화",
+       "pub": "2026-11-30",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 9362.0,
+       "firm": "IBK",
+       "pub": "2026-11-12",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "경민정(seeun.jo)",
+       "val": 8896.0,
+       "firm": "미래에셋",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 8586.2,
+     "median": 8641.5,
+     "w_mean": 8577.454545454546,
+     "n": 10,
+     "n_top": 1,
+     "tp_eq": 397142.85714285716,
+     "tp_w": 401111.1111111111,
+     "tp_n": 7,
+     "tp_top": [
+      {
+       "analyst": "박현진",
+       "tp": 410000.0,
+       "date": "2026-11-12",
+       "firm": "신한"
+      },
+      {
+       "analyst": "이해니",
+       "tp": 420000.0,
+       "date": "2026-11-12",
+       "firm": "유진"
+      }
+     ]
+    },
+    "241710": {
+     "name": "코스메카코리아",
+     "naver_cons": 2403.0,
+     "estimates": [
+      {
+       "analyst": "권우정",
+       "val": 2475.0,
+       "firm": "교보",
+       "pub": "2026-11-09",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "박종대(forsword)",
+       "val": 2438.0,
+       "firm": "하나",
+       "pub": "2026-11-09",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "경민정(seeun.jo)",
+       "val": 2441.0,
+       "firm": "미래에셋",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 2575.0,
+       "firm": "대신",
+       "pub": "2026-12-01",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 2482.25,
+     "median": 2458.0,
+     "w_mean": 2482.25,
+     "n": 4,
+     "n_top": 0,
+     "tp_eq": 148750.0,
+     "tp_w": 148750.0,
+     "tp_n": 4,
+     "tp_top": []
+    },
+    "251970": {
+     "name": "펌텍코리아",
+     "naver_cons": 1263.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 1350.0,
+       "firm": "유안타",
+       "pub": "2026-11-02",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "한유정(yujung.han)",
+       "val": 1270.0,
+       "firm": "한화",
+       "pub": "2026-11-30",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "박종대(forsword)",
+       "val": 1273.0,
+       "firm": "하나",
+       "pub": "2026-11-10",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 1336.2,
+       "firm": "IBK",
+       "pub": "2026-11-10",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 1307.3,
+     "median": 1304.6,
+     "w_mean": 1307.3,
+     "n": 4,
+     "n_top": 0,
+     "tp_eq": 103333.33333333333,
+     "tp_w": 103333.33333333333,
+     "tp_n": 3,
+     "tp_top": []
+    },
+    "257720": {
+     "name": "실리콘투",
+     "naver_cons": 4288.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 4133.0,
+       "firm": "키움",
+       "pub": "2026-11-12",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "한유정(yujung.han)",
+       "val": 4300.0,
+       "firm": "한화",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "박종대(forsword)",
+       "val": 4270.0,
+       "firm": "하나",
+       "pub": "2026-11-12",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "형권훈",
+       "val": 4300.0,
+       "firm": "SK",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 4250.75,
+     "median": 4285.0,
+     "w_mean": 4250.75,
+     "n": 4,
+     "n_top": 0,
+     "tp_eq": 41333.333333333336,
+     "tp_w": 41333.333333333336,
+     "tp_n": 3,
+     "tp_top": []
+    },
+    "278470": {
+     "name": "에이피알",
+     "naver_cons": 9498.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 9250.0,
+       "firm": "유안타",
+       "pub": "2026-11-02",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "권우정",
+       "val": 9920.0,
+       "firm": "교보",
+       "pub": "2026-11-02",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "박종대(forsword)",
+       "val": 10395.0,
+       "firm": "하나",
+       "pub": "2026-11-02",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 9444.0,
+       "firm": "IBK",
+       "pub": "2026-11-04",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 9422.0,
+       "firm": "LS",
+       "pub": "2026-11-02",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 9344.0,
+       "firm": "키움",
+       "pub": "2026-11-02",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "경민정(seeun.jo)",
+       "val": 9658.0,
+       "firm": "미래에셋",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 9559.0,
+       "firm": "DS",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 9624.0,
+     "median": 9501.5,
+     "w_mean": 9624.0,
+     "n": 8,
+     "n_top": 0,
+     "tp_eq": 460000.0,
+     "tp_w": 467142.85714285716,
+     "tp_n": 6,
+     "tp_top": [
+      {
+       "analyst": "박현진",
+       "tp": 510000.0,
+       "date": "2026-10-13",
+       "firm": "신한"
+      }
+     ]
+    },
+    "483650": {
+     "name": "달바글로벌",
+     "naver_cons": 2053.0,
+     "estimates": [
+      {
+       "analyst": "권우정",
+       "val": 1870.0,
+       "firm": "교보",
+       "pub": "2026-11-25",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "경민정(seeun.jo)",
+       "val": 2080.0,
+       "firm": "미래에셋",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "한유정(yujung.han)",
+       "val": 2090.0,
+       "firm": "한화",
+       "pub": "2026-11-30",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "박종대(forsword)",
+       "val": 2106.0,
+       "firm": "하나",
+       "pub": "2026-11-13",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 2036.5,
+     "median": 2085.0,
+     "w_mean": 2036.5,
+     "n": 4,
+     "n_top": 0,
+     "tp_eq": 235000.0,
+     "tp_w": 244166.66666666666,
+     "tp_n": 5,
+     "tp_top": [
+      {
+       "analyst": "박현진",
+       "tp": 290000.0,
+       "date": "2026-11-13",
+       "firm": "신한"
+      }
+     ]
+    }
+   }
+  },
+  "인터넷게임": {
+   "universe": 51,
+   "est_rows": 6767,
+   "dropped_unit": 4,
+   "dropped_post_release": 1,
+   "events": 190,
+   "scored_events": 142,
+   "rated": 14,
+   "ranking": [
+    {
+     "analyst": "이준호",
+     "rel": -0.002903753340813856,
+     "rel_shrunk": -0.002562135300718108,
+     "ape_med": 0.03546514266293935,
+     "n": 75,
+     "quarters": 10,
+     "beat": 0.5466666666666666,
+     "firm": "하나",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "067160",
+      "095660",
+      "192080",
+      "251270",
+      "259960",
+      "462870"
+     ],
+     "last_pub": "2026-11-13",
+     "last_firm": "하나"
+    },
+    {
+     "analyst": "정의훈",
+     "rel": 0.0002884290571644285,
+     "rel_shrunk": 0.0002619676757731965,
+     "ape_med": 0.044836781174828894,
+     "n": 99,
+     "quarters": 12,
+     "beat": 0.47474747474747475,
+     "firm": "유진",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "095660",
+      "192080",
+      "251270",
+      "259960",
+      "263750",
+      "293490"
+     ],
+     "last_pub": "2026-11-13",
+     "last_firm": "유진"
+    },
+    {
+     "analyst": "남효지",
+     "rel": 0.0003901280359034258,
+     "rel_shrunk": 0.0003477228146095752,
+     "ape_med": 0.036675338315204684,
+     "n": 82,
+     "quarters": 11,
+     "beat": 0.5,
+     "firm": "SK",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "192080",
+      "251270",
+      "259960",
+      "263750",
+      "293490",
+      "462870"
+     ],
+     "last_pub": "2026-11-16",
+     "last_firm": "SK"
+    },
+    {
+     "analyst": "김소혜",
+     "rel": 0.0008412257090713686,
+     "rel_shrunk": 0.0007579360349058865,
+     "ape_med": 0.04929949712661111,
+     "n": 91,
+     "quarters": 12,
+     "beat": 0.37362637362637363,
+     "firm": "한화",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "078340",
+      "181710",
+      "192080",
+      "251270",
+      "259960",
+      "263750",
+      "293490",
+      "462870"
+     ],
+     "last_pub": "2026-11-19",
+     "last_firm": "한화"
+    },
+    {
+     "analyst": "이현지",
+     "rel": 0.0021589908847541284,
+     "rel_shrunk": 0.0008096215817827981,
+     "ape_med": 0.04805109005476345,
+     "n": 6,
+     "quarters": 6,
+     "beat": 0.16666666666666666,
+     "firm": "유진",
+     "tickers": [
+      "067160"
+     ],
+     "last_pub": "2026-11-02",
+     "last_firm": "유진"
+    },
+    {
+     "analyst": "오동환",
+     "rel": 0.0027269058603788896,
+     "rel_shrunk": 0.0021341002385573916,
+     "ape_med": 0.045248017458461826,
+     "n": 36,
+     "quarters": 12,
+     "beat": 0.5,
+     "firm": "삼성",
+     "tickers": [
+      "035720",
+      "036570",
+      "067160",
+      "078340",
+      "181710",
+      "192080",
+      "251270",
+      "259960"
+     ],
+     "last_pub": "2026-11-27",
+     "last_firm": "삼성"
+    },
+    {
+     "analyst": "김학준",
+     "rel": 0.008014713068964669,
+     "rel_shrunk": 0.003005517400861751,
+     "ape_med": 0.030181443400289665,
+     "n": 6,
+     "quarters": 6,
+     "beat": 0.3333333333333333,
+     "firm": "키움",
+     "tickers": [
+      "192080"
+     ],
+     "last_pub": "2026-07-06",
+     "last_firm": "키움"
+    },
+    {
+     "analyst": "강석오(sokang)",
+     "rel": 0.005162215251423851,
+     "rel_shrunk": 0.004640779367441644,
+     "ape_med": 0.04109260492682595,
+     "n": 89,
+     "quarters": 12,
+     "beat": 0.4606741573033708,
+     "firm": "신한",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "067160",
+      "078340",
+      "095660",
+      "181710",
+      "192080",
+      "251270",
+      "259960",
+      "263750",
+      "462870"
+     ],
+     "last_pub": "2026-08-13",
+     "last_firm": "신한"
+    },
+    {
+     "analyst": "정해창(jeeeun.lee)",
+     "rel": 0.006101157982796215,
+     "rel_shrunk": 0.005357114326357652,
+     "ape_med": 0.051574398213739575,
+     "n": 72,
+     "quarters": 10,
+     "beat": 0.4444444444444444,
+     "firm": "대신",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "078340",
+      "095660",
+      "192080",
+      "251270",
+      "259960",
+      "263750",
+      "293490",
+      "462870"
+     ],
+     "last_pub": "2026-02-11",
+     "last_firm": "대신"
+    },
+    {
+     "analyst": "임희석",
+     "rel": 0.011654365586456774,
+     "rel_shrunk": 0.009120807850270519,
+     "ape_med": 0.07987438384539272,
+     "n": 36,
+     "quarters": 10,
+     "beat": 0.4166666666666667,
+     "firm": "미래에셋",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "095660",
+      "181710",
+      "251270",
+      "259960",
+      "263750",
+      "293490",
+      "462870"
+     ],
+     "last_pub": "2026-11-13",
+     "last_firm": "미래에셋"
+    },
+    {
+     "analyst": "이효진",
+     "rel": 0.012408183703458255,
+     "rel_shrunk": 0.010837527538463539,
+     "ape_med": 0.0472696398477379,
+     "n": 69,
+     "quarters": 10,
+     "beat": 0.5072463768115942,
+     "firm": "메리츠",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "067160",
+      "095660",
+      "181710",
+      "251270",
+      "259960",
+      "263750",
+      "293490",
+      "462870"
+     ],
+     "last_pub": "2026-11-13",
+     "last_firm": "메리츠"
+    },
+    {
+     "analyst": "이승훈",
+     "rel": 0.024677239829690188,
+     "rel_shrunk": 0.020190468951564698,
+     "ape_med": 0.040203299084413884,
+     "n": 45,
+     "quarters": 11,
+     "beat": 0.3111111111111111,
+     "firm": "IBK",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "192080",
+      "251270",
+      "259960",
+      "293490"
+     ],
+     "last_pub": "2026-11-13",
+     "last_firm": "IBK"
+    },
+    {
+     "analyst": "김진구",
+     "rel": 0.025058943561420455,
+     "rel_shrunk": 0.0223052134997259,
+     "ape_med": 0.05583916611472315,
+     "n": 81,
+     "quarters": 12,
+     "beat": 0.3950617283950617,
+     "firm": "키움",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "078340",
+      "095660",
+      "181710",
+      "251270",
+      "259960",
+      "263750",
+      "293490",
+      "462870"
+     ],
+     "last_pub": "2026-11-27",
+     "last_firm": "키움"
+    },
+    {
+     "analyst": "김동우",
+     "rel": 0.06712998171923103,
+     "rel_shrunk": 0.03516332375769244,
+     "ape_med": 0.02268247694235405,
+     "n": 11,
+     "quarters": 7,
+     "beat": 0.2727272727272727,
+     "firm": "교보",
+     "tickers": [
+      "035420",
+      "035720",
+      "036570",
+      "181710",
+      "462870"
+     ],
+     "last_pub": "2026-11-25",
+     "last_firm": "교보"
+    }
+   ],
+   "top": [
+    "이준호",
+    "정의훈",
+    "남효지"
+   ],
+   "backtest": {
+    "ape_eq": {
+     "mean": 0.08270611080462814,
+     "median": 0.03975544149256358
+    },
+    "ape_med": {
+     "mean": 0.06753910912865702,
+     "median": 0.038390328259542736
+    },
+    "ape_wmed": {
+     "mean": 0.07141779731000884,
+     "median": 0.037125690930454085
+    },
+    "ape_w": {
+     "mean": 0.08258255038715825,
+     "median": 0.04334103606203309
+    },
+    "ape_w3": {
+     "mean": 0.08336050972700795,
+     "median": 0.04604419492967433
+    },
+    "ape_cont": {
+     "mean": 0.08184504851604196,
+     "median": 0.03933666247326733
+    },
+    "ape_top": {
+     "mean": 0.0936252090317823,
+     "median": 0.04929949712661111
+    },
+    "n_groups": 89,
+    "w_beats_eq": 0.5617977528089888,
+    "w_ties_eq": 0.02247191011235955,
+    "cont_beats_eq": 0.550561797752809,
+    "wmed_beats_med": 0.30337078651685395,
+    "wmed_loses_med": 0.29213483146067415,
+    "by_quarter": {
+     "3Q24": {
+      "n": 12,
+      "eq": 0.08249625888895736,
+      "w": 0.07535300351424046
+     },
+     "4Q24": {
+      "n": 9,
+      "eq": 0.08963607248258758,
+      "w": 0.0909093164975709
+     },
+     "1Q25": {
+      "n": 10,
+      "eq": 0.08582913678965161,
+      "w": 0.08537862892957547
+     },
+     "2Q25": {
+      "n": 9,
+      "eq": 0.08044382960814635,
+      "w": 0.08087571530039213
+     },
+     "3Q25": {
+      "n": 9,
+      "eq": 0.07081792622974185,
+      "w": 0.07191533935456212
+     },
+     "4Q25": {
+      "n": 12,
+      "eq": 0.04495781709537732,
+      "w": 0.04054288359640149
+     },
+     "1Q26": {
+      "n": 12,
+      "eq": 0.14850022619987943,
+      "w": 0.1568333810226888
+     },
+     "2Q26": {
+      "n": 8,
+      "eq": 0.04960937359147943,
+      "w": 0.04851036422918293
+     },
+     "3Q26": {
+      "n": 8,
+      "eq": 0.07826817798608776,
+      "w": 0.08024040291939646
+     }
+    }
+   },
+   "persistence": {
+    "n": 11,
+    "spearman": 0.28181818181818186,
+    "top3_overlap": 0,
+    "top3_first": [
+     "김소혜",
+     "오동환",
+     "이효진"
+    ],
+    "top3_second": [
+     "남효지",
+     "이준호",
+     "정의훈"
+    ]
+   },
+   "stocks": {
+    "035420": {
+     "name": "NAVER",
+     "naver_cons": 35792.0,
+     "estimates": [
+      {
+       "analyst": "이준호",
+       "val": 35428.0,
+       "firm": "하나",
+       "pub": "2026-11-13",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "남효지",
+       "val": 35421.0,
+       "firm": "SK",
+       "pub": "2026-11-13",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "정의훈",
+       "val": 35681.0,
+       "firm": "유진",
+       "pub": "2026-11-13",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이효진",
+       "val": 36080.0,
+       "firm": "메리츠",
+       "pub": "2026-11-13",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "강석오(jhko0330)",
+       "val": 35925.0,
+       "firm": "신한",
+       "pub": "2026-11-16",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "이승훈",
+       "val": 35660.0,
+       "firm": "IBK",
+       "pub": "2026-11-13",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 35699.166666666664,
+     "median": 35670.5,
+     "w_mean": 35636.11111111111,
+     "n": 6,
+     "n_top": 3,
+     "tp_eq": 277000.0,
+     "tp_w": 283846.1538461539,
+     "tp_n": 10,
+     "tp_top": [
+      {
+       "analyst": "이준호",
+       "tp": 340000.0,
+       "date": "2026-11-13",
+       "firm": "하나"
+      },
+      {
+       "analyst": "정의훈",
+       "tp": 320000.0,
+       "date": "2026-11-13",
+       "firm": "유진"
+      },
+      {
+       "analyst": "남효지",
+       "tp": 260000.0,
+       "date": "2026-11-13",
+       "firm": "SK"
+      }
+     ]
+    },
+    "035720": {
+     "name": "카카오",
+     "naver_cons": 21557.0,
+     "estimates": [
+      {
+       "analyst": "이효진",
+       "val": 21280.0,
+       "firm": "메리츠",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "강석오(jhko0330)",
+       "val": 21836.0,
+       "firm": "신한",
+       "pub": "2026-11-06",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "남효지",
+       "val": 21521.0,
+       "firm": "SK",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이승훈",
+       "val": 21590.0,
+       "firm": "IBK",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "정해창(haechang.chung)",
+       "val": 21300.0,
+       "firm": "대신",
+       "pub": "2026-11-06",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "정의훈",
+       "val": 21929.0,
+       "firm": "유진",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "김소혜",
+       "val": 22250.0,
+       "firm": "한화",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 21672.285714285714,
+     "median": 21590.0,
+     "w_mean": 21684.0,
+     "n": 7,
+     "n_top": 2,
+     "tp_eq": 43100.0,
+     "tp_w": 43583.333333333336,
+     "tp_n": 10,
+     "tp_top": [
+      {
+       "analyst": "정의훈",
+       "tp": 42000.0,
+       "date": "2026-11-06",
+       "firm": "유진"
+      },
+      {
+       "analyst": "남효지",
+       "tp": 50000.0,
+       "date": "2026-11-06",
+       "firm": "SK"
+      }
+     ]
+    },
+    "036570": {
+     "name": "NC",
+     "naver_cons": 7979.0,
+     "estimates": [
+      {
+       "analyst": "김진구",
+       "val": 7958.0,
+       "firm": "키움",
+       "pub": "2026-11-05",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "정의훈",
+       "val": 8002.0,
+       "firm": "유진",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이준호",
+       "val": 7946.0,
+       "firm": "하나",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이승훈",
+       "val": 7930.0,
+       "firm": "IBK",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "남효지",
+       "val": 7163.0,
+       "firm": "SK",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": null,
+       "val": 8132.0,
+       "firm": "유안타",
+       "pub": "2026-11-12",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "이효진",
+       "val": 7699.0,
+       "firm": "메리츠",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "강석오(jhko0330)",
+       "val": 7881.0,
+       "firm": "신한",
+       "pub": "2026-11-16",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 7838.875,
+     "median": 7938.0,
+     "w_mean": 7802.0,
+     "n": 8,
+     "n_top": 3,
+     "tp_eq": 327500.0,
+     "tp_w": 328846.1538461539,
+     "tp_n": 10,
+     "tp_top": [
+      {
+       "analyst": "이준호",
+       "tp": 320000.0,
+       "date": "2026-11-12",
+       "firm": "하나"
+      },
+      {
+       "analyst": "정의훈",
+       "tp": 380000.0,
+       "date": "2026-11-12",
+       "firm": "유진"
+      },
+      {
+       "analyst": "남효지",
+       "tp": 300000.0,
+       "date": "2026-11-12",
+       "firm": "SK"
+      }
+     ]
+    },
+    "067160": {
+     "name": "SOOP",
+     "naver_cons": 1071.0,
+     "estimates": [
+      {
+       "analyst": "이현지",
+       "val": 1080.0,
+       "firm": "유진",
+       "pub": "2026-11-02",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 1080.0,
+     "median": 1080.0,
+     "w_mean": 1080.0,
+     "n": 1,
+     "n_top": 0,
+     "tp_eq": 43000.0,
+     "tp_w": 43000.0,
+     "tp_n": 2,
+     "tp_top": []
+    },
+    "078340": {
+     "name": "컴투스",
+     "naver_cons": 2253.0,
+     "estimates": [
+      {
+       "analyst": "강석오(jhko0330)",
+       "val": 2037.0,
+       "firm": "신한",
+       "pub": "2026-11-16",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 2037.0,
+     "median": 2037.0,
+     "w_mean": 2037.0,
+     "n": 1,
+     "n_top": 0,
+     "tp_eq": 44000.0,
+     "tp_w": 44000.0,
+     "tp_n": 2,
+     "tp_top": []
+    },
+    "095660": {
+     "name": "네오위즈",
+     "naver_cons": 1031.0,
+     "estimates": [
+      {
+       "analyst": "정의훈",
+       "val": 1070.0,
+       "firm": "유진",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이효진",
+       "val": 985.0,
+       "firm": "메리츠",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "이준호",
+       "val": 1122.0,
+       "firm": "하나",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": true
+      }
+     ],
+     "eq_mean": 1059.0,
+     "median": 1070.0,
+     "w_mean": 1073.8,
+     "n": 3,
+     "n_top": 2,
+     "tp_eq": 25166.666666666668,
+     "tp_w": 25000.0,
+     "tp_n": 6,
+     "tp_top": [
+      {
+       "analyst": "정의훈",
+       "tp": 23000.0,
+       "date": "2026-11-12",
+       "firm": "유진"
+      },
+      {
+       "analyst": "이준호",
+       "tp": 26000.0,
+       "date": "2026-11-12",
+       "firm": "하나"
+      }
+     ]
+    },
+    "181710": {
+     "name": "NHN",
+     "naver_cons": 7989.0,
+     "estimates": [
+      {
+       "analyst": "김소혜",
+       "val": 8112.0,
+       "firm": "한화",
+       "pub": "2026-11-19",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "이효진",
+       "val": 8026.0,
+       "firm": "메리츠",
+       "pub": "2026-11-11",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "강석오(jhko0330)",
+       "val": 7894.0,
+       "firm": "신한",
+       "pub": "2026-11-11",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 8010.666666666667,
+     "median": 8026.0,
+     "w_mean": 8010.666666666667,
+     "n": 3,
+     "n_top": 0,
+     "tp_eq": 92428.57142857143,
+     "tp_w": 92428.57142857143,
+     "tp_n": 7,
+     "tp_top": []
+    },
+    "192080": {
+     "name": "더블유게임즈",
+     "naver_cons": 2028.0,
+     "estimates": [
+      {
+       "analyst": "강석오(jhko0330)",
+       "val": 2069.0,
+       "firm": "신한",
+       "pub": "2026-11-16",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "정의훈",
+       "val": 1954.0,
+       "firm": "유진",
+       "pub": "2026-11-13",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "남효지",
+       "val": 2114.0,
+       "firm": "SK",
+       "pub": "2026-11-16",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이승훈",
+       "val": 1891.0,
+       "firm": "IBK",
+       "pub": "2026-11-13",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": null,
+       "val": 2045.0,
+       "firm": "유안타",
+       "pub": "2026-11-13",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 2014.6,
+     "median": 2045.0,
+     "w_mean": 2020.142857142857,
+     "n": 5,
+     "n_top": 2,
+     "tp_eq": 80833.33333333333,
+     "tp_w": 79666.66666666667,
+     "tp_n": 6,
+     "tp_top": [
+      {
+       "analyst": "정의훈",
+       "tp": 78000.0,
+       "date": "2026-11-13",
+       "firm": "유진"
+      },
+      {
+       "analyst": "이준호",
+       "tp": 80000.0,
+       "date": "2026-10-12",
+       "firm": "하나"
+      },
+      {
+       "analyst": "남효지",
+       "tp": 74000.0,
+       "date": "2026-11-16",
+       "firm": "SK"
+      }
+     ]
+    },
+    "251270": {
+     "name": "넷마블",
+     "naver_cons": 6687.0,
+     "estimates": [
+      {
+       "analyst": "이효진",
+       "val": 6304.0,
+       "firm": "메리츠",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "김소혜",
+       "val": 6660.0,
+       "firm": "한화",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "이승훈",
+       "val": 6730.0,
+       "firm": "IBK",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "정의훈",
+       "val": 6419.0,
+       "firm": "유진",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이준호",
+       "val": 6689.0,
+       "firm": "하나",
+       "pub": "2026-11-06",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": null,
+       "val": 6570.0,
+       "firm": "유안타",
+       "pub": "2026-11-09",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "남효지",
+       "val": 6180.0,
+       "firm": "SK",
+       "pub": "2026-11-09",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "김진구",
+       "val": 7428.0,
+       "firm": "키움",
+       "pub": "2026-10-30",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 6622.5,
+     "median": 6615.0,
+     "w_mean": 6569.818181818182,
+     "n": 8,
+     "n_top": 3,
+     "tp_eq": 46000.0,
+     "tp_w": 45692.307692307695,
+     "tp_n": 10,
+     "tp_top": [
+      {
+       "analyst": "이준호",
+       "tp": 42000.0,
+       "date": "2026-11-06",
+       "firm": "하나"
+      },
+      {
+       "analyst": "정의훈",
+       "tp": 46000.0,
+       "date": "2026-11-06",
+       "firm": "유진"
+      },
+      {
+       "analyst": "남효지",
+       "tp": 46000.0,
+       "date": "2026-11-09",
+       "firm": "SK"
+      }
+     ]
+    },
+    "259960": {
+     "name": "크래프톤",
+     "naver_cons": 9503.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 9242.0,
+       "firm": "유안타",
+       "pub": "2026-11-11",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "정의훈",
+       "val": 9022.0,
+       "firm": "유진",
+       "pub": "2026-11-11",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "김소혜",
+       "val": 9379.0,
+       "firm": "한화",
+       "pub": "2026-11-11",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "이효진",
+       "val": 10409.0,
+       "firm": "메리츠",
+       "pub": "2026-11-11",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "남효지",
+       "val": 9876.0,
+       "firm": "SK",
+       "pub": "2026-11-11",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이승훈",
+       "val": 9020.0,
+       "firm": "IBK",
+       "pub": "2026-11-11",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "강석오(jhko0330)",
+       "val": 10114.0,
+       "firm": "신한",
+       "pub": "2026-11-11",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "이준호",
+       "val": 9128.0,
+       "firm": "하나",
+       "pub": "2026-11-11",
+       "rated": true,
+       "top": true
+      }
+     ],
+     "eq_mean": 9523.75,
+     "median": 9310.5,
+     "w_mean": 9474.181818181818,
+     "n": 8,
+     "n_top": 3,
+     "tp_eq": 296000.0,
+     "tp_w": 296923.07692307694,
+     "tp_n": 10,
+     "tp_top": [
+      {
+       "analyst": "이준호",
+       "tp": 320000.0,
+       "date": "2026-11-11",
+       "firm": "하나"
+      },
+      {
+       "analyst": "정의훈",
+       "tp": 280000.0,
+       "date": "2026-11-11",
+       "firm": "유진"
+      },
+      {
+       "analyst": "남효지",
+       "tp": 300000.0,
+       "date": "2026-11-11",
+       "firm": "SK"
+      }
+     ]
+    },
+    "263750": {
+     "name": "펄어비스",
+     "naver_cons": 1201.0,
+     "estimates": [
+      {
+       "analyst": "이효진",
+       "val": 1345.0,
+       "firm": "메리츠",
+       "pub": "2026-11-13",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "정의훈",
+       "val": 1031.0,
+       "firm": "유진",
+       "pub": "2026-11-13",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "김진구",
+       "val": 1227.0,
+       "firm": "키움",
+       "pub": "2026-11-27",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 1201.0,
+     "median": 1227.0,
+     "w_mean": 1158.5,
+     "n": 3,
+     "n_top": 1,
+     "tp_eq": 44333.333333333336,
+     "tp_w": 42000.0,
+     "tp_n": 3,
+     "tp_top": [
+      {
+       "analyst": "정의훈",
+       "tp": 35000.0,
+       "date": "2026-11-13",
+       "firm": "유진"
+      }
+     ]
+    },
+    "293490": {
+     "name": "카카오게임즈",
+     "naver_cons": 1455.0,
+     "estimates": [
+      {
+       "analyst": "정의훈",
+       "val": 1406.0,
+       "firm": "유진",
+       "pub": "2026-11-05",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "이승훈",
+       "val": 1393.0,
+       "firm": "IBK",
+       "pub": "2026-11-05",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "남효지",
+       "val": 1447.0,
+       "firm": "SK",
+       "pub": "2026-11-05",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": "김소혜",
+       "val": 1201.0,
+       "firm": "한화",
+       "pub": "2026-11-05",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "김진구",
+       "val": 1753.0,
+       "firm": "키움",
+       "pub": "2026-11-09",
+       "rated": true,
+       "top": false
+      }
+     ],
+     "eq_mean": 1440.0,
+     "median": 1406.0,
+     "w_mean": 1436.142857142857,
+     "n": 5,
+     "n_top": 2,
+     "tp_eq": 13666.666666666666,
+     "tp_w": 13375.0,
+     "tp_n": 6,
+     "tp_top": [
+      {
+       "analyst": "정의훈",
+       "tp": 12000.0,
+       "date": "2026-11-05",
+       "firm": "유진"
+      },
+      {
+       "analyst": "남효지",
+       "tp": 13000.0,
+       "date": "2026-11-05",
+       "firm": "SK"
+      }
+     ]
+    },
+    "376300": {
+     "name": "디어유",
+     "naver_cons": 237.0,
+     "estimates": [
+      {
+       "analyst": null,
+       "val": 230.0,
+       "firm": "iM",
+       "pub": "2026-11-06",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "임수진",
+       "val": 284.0,
+       "firm": "키움",
+       "pub": "2026-11-04",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "최민하",
+       "val": 238.0,
+       "firm": "삼성",
+       "pub": "2026-11-12",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "이환욱",
+       "val": 237.0,
+       "firm": "유안타",
+       "pub": "2026-11-26",
+       "rated": false,
+       "top": false
+      },
+      {
+       "analyst": "박수영",
+       "val": 245.0,
+       "firm": "한화",
+       "pub": "2026-11-25",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 246.8,
+     "median": 238.0,
+     "w_mean": 246.8,
+     "n": 5,
+     "n_top": 0,
+     "tp_eq": 29000.0,
+     "tp_w": 29000.0,
+     "tp_n": 4,
+     "tp_top": []
+    },
+    "462870": {
+     "name": "시프트업",
+     "naver_cons": 590.0,
+     "estimates": [
+      {
+       "analyst": "김소혜",
+       "val": 570.0,
+       "firm": "한화",
+       "pub": "2026-11-11",
+       "rated": true,
+       "top": false
+      },
+      {
+       "analyst": "남효지",
+       "val": 644.0,
+       "firm": "SK",
+       "pub": "2026-11-12",
+       "rated": true,
+       "top": true
+      },
+      {
+       "analyst": null,
+       "val": 574.0,
+       "firm": "유안타",
+       "pub": "2026-11-12",
+       "rated": false,
+       "top": false
+      }
+     ],
+     "eq_mean": 596.0,
+     "median": 574.0,
+     "w_mean": 608.0,
+     "n": 3,
+     "n_top": 1,
+     "tp_eq": 38800.0,
+     "tp_w": 38166.666666666664,
+     "tp_n": 5,
+     "tp_top": [
+      {
+       "analyst": "남효지",
+       "tp": 35000.0,
+       "date": "2026-11-12",
+       "firm": "SK"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

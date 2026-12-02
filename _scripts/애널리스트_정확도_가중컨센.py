@@ -54,11 +54,17 @@ ap.add_argument("--target", default="3Q26")
 ap.add_argument("--cur-days", type=int, default=70, help="현재 컨센에 쓸 최근 일수 — 직전 분기 실적 발표 이후만(2Q 발표 ≈ 8월 중순)")
 ap.add_argument("--min-events", type=int, default=6)
 ap.add_argument("--min-quarters", type=int, default=3)
+ap.add_argument("--metric", default="op_income", choices=["op_income", "revenue"], help="채점 항목")
+ap.add_argument("--qfrom", default=None, help="채점에 쓰는 첫 분기(예: 4Q23). 없으면 전체")
+ap.add_argument("--exclude", default="", help="뺄 종목 티커(쉼표)")
 ap.add_argument("--shrink", type=float, default=10.0, help="순위용 수축 강도: rel × n/(n+k)")
 A = ap.parse_args()
 SHRINK = A.shrink
 ASOF = dt.date.fromisoformat(A.asof)
+QFROM = None
 U = json.load(open(A.universe, encoding="utf-8"))["sectors"]
+EXCL = {x.strip() for x in A.exclude.split(",") if x.strip()}
+U = {sec: {t: n for t, n in uni.items() if t not in EXCL} for sec, uni in U.items()}
 c = duckdb.connect(DB, read_only=True)
 # 이름 칸 오염(본문 문구 '추정한다'·'전망이다' 등)을 막는다: 구조화된 출처(네이버 리서치 목록·증권사 사이트)나
 # 이메일이 붙은 리포트에서 한 번이라도 나온 이름만 사람으로 인정한다.
@@ -147,6 +153,8 @@ def short(f):
     return (f or "").replace("투자증권", "").replace("증권", "") or None
 
 
+if A.qfrom:
+    QFROM = qend(A.qfrom)
 # ── 실적 발표일(DART 접수일): (ticker, 분기말) -> date
 ANN_DART = {}
 for _q in ("select ticker, period_end, min(known_from) from dart_prelim group by 1, 2",
@@ -170,15 +178,15 @@ for sec, uni in U.items():
                 where ticker in ({ph}) and account in ('op_income','revenue') and period_end>='2021-01-01'
                 order by fs_div desc""", T).fetchall():
         q = f"{(pe.month - 1) // 3 + 1}Q{str(pe.year)[2:]}"
-        d = act if acc == "op_income" else rev
+        d = act if acc == A.metric else rev
         if (t, q) not in d or fs == "CFS":
             d[(t, q)] = v / 1e8
     # ── 추정치 + 리포트 메타
     rows = c.execute(
         f"""select e.source_id, e.ticker, e.period, e.value, e.unit, r.published_at, r.firm, r.analyst, r.target_price, r.source, r.analyst_email
             from report_estimates e join reports r on r.source_id = e.source_id
-            where e.ticker in ({ph}) and e.metric='op_income' and e.kind='Q' and e.dup_of is null
-              and r.published_at >= '2021-07-01' and e.value is not null""", T).fetchall()
+            where e.ticker in ({ph}) and e.metric=? and e.kind='Q' and e.dup_of is null
+              and r.published_at >= '2021-07-01' and e.value is not null""", T + [A.metric]).fetchall()
     # 리포트별 단위 보정: 같은 리포트의 실적 행(접미사 없음/A) vs DART
     scale_votes = defaultdict(list)
     for sid, t, per, v, unit, *_rest in rows:
@@ -224,6 +232,8 @@ for sec, uni in U.items():
         if not an or (t, q) not in act:
             continue
         e = qend(q)
+        if QFROM and e < QFROM:
+            continue
         if not (e - dt.timedelta(days=92) <= pub <= e + dt.timedelta(days=30)):
             continue
         if (t, q) in ann and pub >= ann[(t, q)]:
@@ -233,7 +243,7 @@ for sec, uni in U.items():
         if prev and prev[2] >= pub:
             continue
         a = act[(t, q)]
-        denom = max(abs(a), 0.02 * abs(rev.get((t, q), 0) or 0), 1.0)
+        denom = max(abs(a), 0.02 * abs(rev.get((t, q), 0) or 0), 1.0) if A.metric == "op_income" else max(abs(a), 1.0)
         ape = min(abs(val - a) / denom, 1.0)
         events[(t, q)][an] = (ape, firm, pub, val)
 
@@ -355,8 +365,8 @@ for sec, uni in U.items():
     cons = {}
     for t, (sd, v) in {r[0]: (r[1], r[2]) for r in c.execute(
             f"""select ticker, max(snap_date), arg_max(value, snap_date) from naver_consensus_snap
-                where ticker in ({ph}) and item='op_income' and period=? and snap_date<=? group by 1""",
-            T + [f"20{tq[2:]}Q{tq[0]}E", ASOF]).fetchall()}.items():
+                where ticker in ({ph}) and item=? and period=? and snap_date<=? group by 1""",
+            T + [A.metric, f"20{tq[2:]}Q{tq[0]}E", ASOF]).fetchall()}.items():
         cons[t] = v
     stocks = {}
     for t in T:
@@ -382,6 +392,17 @@ for sec, uni in U.items():
             rec["tp_top"] = [dict(analyst=k, tp=v[0], date=v[1].isoformat(), firm=v[2]) for k, v in items if k in top]
         stocks[t] = rec
 
+    # 현역 판정용: 이 업종 종목 리포트의 애널리스트별 마지막 발간일·증권사
+    last_seen = {}
+    for pub, firm, an, em in c.execute(
+            f"""select published_at, firm, analyst, analyst_email from reports where ticker in ({ph}) and published_at <= ?""",
+            T + [ASOF]).fetchall():
+        k = ident(an, em)
+        if k and (k not in last_seen or last_seen[k][0] < pub):
+            last_seen[k] = (pub, short(firm))
+    for an, s_ in ranked:
+        ls = last_seen.get(an)
+        s_["last_pub"], s_["last_firm"] = (ls[0].isoformat(), ls[1]) if ls else (None, None)
     result["sectors"][sec] = dict(
         universe=len(T), est_rows=len(est), dropped_unit=dropped, dropped_post_release=n_post, events=len(events),
         scored_events=sum(1 for d in events.values() if len(d) >= 3), rated=len(scores),
