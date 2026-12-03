@@ -257,6 +257,8 @@ def read_summary(path: Path) -> str:
                 if line.startswith(">"):
                     text = re.sub(r"\s+", " ", line.lstrip("> ").strip())
                     text = text.replace("|", "·")
+                    # 요지 안의 링크는 문서 기준 상대경로라 README 에서 깨진다 → 글자만 남긴다
+                    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
                     if len(text) > SUMMARY_LIMIT:
                         text = text[:SUMMARY_LIMIT].rstrip() + "…"
                     return text
