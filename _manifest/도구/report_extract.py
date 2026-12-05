@@ -13,6 +13,7 @@ def qk(m):
     if m.group(5): return f'{m.group(4)}Q{m.group(5)}'
     return f'{m.group(8)}Q{m.group(6)}'
 # own OP: '영업이익(은/는/을/이)? [괄호 없는 수식어 0-25자] N'
+PAIR=re.compile(r'(?:매출액?|영업수익)\s*(?:과|와)\s*영업이익(?:은|는|을|이)?\s*(?:각각\s*)?'+N+r'\s*(?:,|과|와|및)\s*'+N)
 OWN=re.compile(r'영업이익(?:은|는|을|이)?\s*(?:YoY\s*[+-]?\d+(?:\.\d+)?%\s*(?:증가|감소)한\s*)?(?:각각\s*)?'+N)
 CONS=[re.compile(r'(?:컨센서스|컨센|시장\s*(?:예상치|기대치|추정치|전망치))\s*(?:영업이익|영익)\s*\(?\s*'+N+r'(?!\s*/)'),
       re.compile(r'(?:컨센서스|컨센|시장\s*(?:예상치|기대치|추정치|전망치))\s*\(([^)]*)\)'),
@@ -44,6 +45,9 @@ def parse(fn):
             if len(qs)!=1: continue
             q=qs.pop()
             if '누적' in s or '연간' in s or '상반기' in s or '하반기' in s: continue
+            pm=PAIR.search(s)
+            if pm:
+                out.append(dict(code=code,date=date,broker=broker,q=q,kind='est' if EST.search(s) and not ACT.search(s) else 'amb',op=val(pm.group(3),pm.group(4)),cons=None,sent=s.strip()[:260])); continue
             om=OWN.search(s)
             if not om: continue
             # 영업이익 숫자가 괄호 안(컨센 괄호)이면 제외

@@ -1,6 +1,8 @@
 import json,re,statistics as st,datetime as dt
 from collections import defaultdict,Counter
 D=json.load(open('dart_dates.json')); X=json.load(open('extract2.json')); RAW=json.load(open('../rev/rev_raw.json'))
+import os
+PDF=json.load(open(os.environ['PDFX'])) if os.environ.get('PDFX') else []
 def d(s): return dt.date(*map(int,re.findall(r'\d+',s)[:3]))
 def qof_filed(day):
     y,m=day.year%100,day.month
@@ -11,7 +13,8 @@ for c,r in D.items():
     only_cons=sum('연결' in x['report'] for x in r['잠정'])>=6 and len(r['잠정'])>30
     for x in r['잠정']:
         if only_cons and '연결' not in x['report']: continue
-        if '영업(잠정)실적' not in x['report'] or '자회사' in x['report'] or x['corp'].split()[-1]!=r['dart_name'] and r['dart_name'] not in x['corp']: continue
+        names={r['dart_name'],r.get('name','')}-{''}
+        if '영업(잠정)실적' not in x['report'] or '자회사' in x['report'] or (x['corp'].split()[-1] not in names and not any(n in x['corp'] for n in names)): continue
         cand[qof_filed(d(x['date']))].append((d(x['date']),'잠정'))
     for k,qn in [('분기보고서',None),('반기보고서','Q2'),('사업보고서','Q4')]:
         for x in r[k]:
@@ -20,7 +23,7 @@ for c,r in D.items():
             y,mo=int(m.group(1))%100,int(m.group(2)); q={3:1,6:2,9:3,12:4}.get(mo)
             if q: cand[f'{y}Q{q}'].append((d(x['date']),k))
     for x in r['손익구조']:
-        if '정정' in x['report'] or r['dart_name'] not in x['corp']: continue
+        if '정정' in x['report'] or not any(n in x['corp'] for n in {r['dart_name'],r.get('name','')}-{''}): continue
         dd=d(x['date'])
         if dd.month<=3: cand[f'{dd.year%100-1}Q4'].append((dd,'손익구조'))
     for q,v in cand.items():
@@ -64,6 +67,21 @@ for c in RAW:
 for (c,q),v in near.items():
     m,n=Counter(v).most_common(1)[0]
     if n>=2: A[(c,q)]=(m,'발표 직후 리포트')
+# 발표일 보정 2: 같은 날 증권사 2곳 이상이 실제값(±0.5%)을 적었고 그날이 DART 날짜보다 앞서면, 그날이 실제 발표일이다(원 공시가 검색에 없는 경우).
+QE2={1:(3,31),2:(6,30),3:(9,30),4:(12,31)}
+hit=defaultdict(lambda: defaultdict(set))
+for x in X+PDF:
+    a=A.get((x['code'],x['q']))
+    if not a or a[0]<=0: continue
+    vals=[x['op']]+([x['op']*10] if x.get('unit_src')=='?' else [])
+    if any(abs(v/a[0]-1)<=0.005 for v in vals): hit[(x['code'],x['q'])][x['date']].add(x['broker'])
+moved=0
+for (c,q),dd in hit.items():
+    qe=dt.date(2000+int(q[:2]),*QE2[int(q[-1])])
+    ok=sorted(k for k,b in dd.items() if len(b)>=2 and 10<=(d(k)-qe).days<=100)
+    if ok and q in rel[c] and d(ok[0])<rel[c][q]:
+        rel[c][q]=d(ok[0]); src[c][q]='리뷰'; moved+=1
+print('발표일 보정(실제값 리뷰 2곳+)',moved)
 pts=[]; seen=set()
 for x in X:
     k=(x['code'],x['date'],x['broker'],x['q'])
@@ -71,10 +89,26 @@ for x in X:
     R=rel[x['code']].get(x['q']); a=A.get((x['code'],x['q']))
     if not R or not a or a[0]<=0: continue
     days=(R-d(x['date'])).days
-    if days<=0: continue
+    if days<=0 or days>120: continue
     if not (0.3<x['op']/a[0]<3): continue
     p=dict(x,days=days,actual=a[0],asrc=a[1],err=x['op']/a[0]-1)
     if x['cons'] and 0.3<x['cons']/a[0]<3: p['cerr']=x['cons']/a[0]-1
+    pts.append(p); seen.add(k)
+for x in PDF:
+    k=(x['code'],x['date'],x['broker'],x['q'])
+    if k in seen: continue
+    R=rel[x['code']].get(x['q']); a=A.get((x['code'],x['q']))
+    if not R or not a or a[0]<=0 or x['op']<=0: continue
+    days=(R-d(x['date'])).days
+    if days<=0 or days>120: continue
+    if x['unit_src']=='?':
+        ms=[m for m in (1,10) if 0.3<x['op']*m/a[0]<3]
+        if len(ms)!=1: continue
+        op=x['op']*ms[0]
+    else:
+        op=x['op']
+        if not (0.3<op/a[0]<3): continue
+    p=dict(code=x['code'],date=x['date'],broker=x['broker'],q=x['q'],kind='est',op=op,cons=None,sent=x['line'],src='pdf',how=x['how'],days=days,actual=a[0],asrc=a[1],err=op/a[0]-1)
     pts.append(p); seen.add(k)
 json.dump(dict(rel={c:{q:str(v) for q,v in r.items()} for c,r in rel.items()},src=src,points=pts),open('converge.json','w'),ensure_ascii=False,default=str)
 B=[(1,7),(8,14),(15,30),(31,60),(61,120)]

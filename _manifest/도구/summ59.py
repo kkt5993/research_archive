@@ -53,3 +53,18 @@ for a,b in [(1,14),(15,60)]:
     o.append(f"{a}-{b}: {sum((p['op']>p['cons'])==(p['actual']>p['cons']) for p in pr)}/{len(pr)}; est>cons {sum(p['op']>p['cons'] for p in pr)} hit {sum(p['op']>p['cons'] and p['actual']>p['cons'] for p in pr)}; est<cons {sum(p['op']<p['cons'] for p in pr)} hit {sum(p['op']<p['cons'] and p['actual']<p['cons'] for p in pr)}")
 o.append(f"TOTAL pts {len(P)} stocks {len({p['code'] for p in P})} sq {len({(p['code'],p['q']) for p in P})} brokers {len(bb)} cons-pairs {sum('cerr' in p for p in P)} asrc {Counter(p['asrc'] for p in P)}")
 open('summ.md','w').write('\n'.join(o))
+o=[]
+o.append('SOURCE')
+for name,f in [('요약',lambda p:p.get('src')!='pdf'),('PDF 본문',lambda p:p.get('how')=='문장'),('PDF 표',lambda p:p.get('how')=='표')]:
+    v=[p for p in P if f(p)]
+    if v: o.append(f"| {name} | {len(v)} | {len({p['code'] for p in v})} | {len({p['broker'] for p in v})} | {med([abs(p['err']) for p in v]):.1f}% | {med([p['err'] for p in v]):+.1f}% |")
+o.append('BUCKET by source (summary / pdf)')
+for a,b in B:
+    s=[p for p in P if a<=p['days']<=b and p.get('src')!='pdf']; q=[p for p in P if a<=p['days']<=b and p.get('src')=='pdf']
+    o.append(f"{a}-{b}: sum {len(s)} {med([abs(p['err']) for p in s]) if s else float('nan'):.1f} | pdf {len(q)} {med([abs(p['err']) for p in q]) if q else float('nan'):.1f}")
+o.append('BROKER >=8 all sources')
+for b,v in sorted(bb.items(),key=lambda t:-len(t[1])):
+    if len(v)<8: continue
+    e=[abs(p['err']) for p in v]
+    o.append(f"| {b} | {len(v)} | {len({p['code'] for p in v})} | {med([p['days'] for p in v])/100:.0f}일 | {med(e):.1f}% | {sum(x<=.05 for x in e)}/{len(v)} | {med([p['err'] for p in v]):+.1f}% | {sum(p.get('src')=='pdf' for p in v)} |")
+open('summ.md','a').write('\n'+'\n'.join(o))
