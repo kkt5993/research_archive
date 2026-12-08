@@ -20,6 +20,7 @@
   bm      : BM 그대로(액티브 0)
   tilt    : 승수 틸트 w = w_BM x (1 + k x clip(z, -2, 2) / 2), k <= 1이면 롱온리 자동
   heur    : 업종 안 상위 1/3 +d, 하위 1/3 -d(BM 비중 한도), 업종 중립 휴리스틱
+  qptcK   : qp 목적함수에 거래비용 항 K x 0.25% x 12 x 편도 |w - 현재 비중|을 더한 것(E4c, K = 상각 배수). 연 단위 알파와 맞추려 12를 곱함
   qp_sn   : qp에 업종 비중 = BM 업종 비중(업종 중립) 제약을 더한 것
   qp      : 그리놀드-칸. 알파 = IC x 잔차 변동성 x z, max 알파'w - λ (w-w_BM)'V(w-w_BM) s.t. 제약 (SLSQP)
 지표: 연율 액티브 수익, 실현 TE, IR, 샤프(무위험 0 가정), 편도 회전율(연), TC = corr(액티브 비중 x 잔차 변동성, 점수 z) 평균(Clarke-de Silva-Thorley). 회전율은 가격 변동으로 흘러간 직전 비중 대비.
@@ -72,7 +73,7 @@ def bisect(fn, lo, hi, it=25):
     return lo
 
 
-def build(method, z, wb, V, secs, sec_bm, omega):
+def build(method, z, wb, V, secs, sec_bm, omega, cur=None):
     if method == "bm":
         return wb.copy()
     if method == "tilt":
@@ -90,13 +91,19 @@ def build(method, z, wb, V, secs, sec_bm, omega):
             return project(w, wb, secs, sec_bm)
         d = bisect(lambda d: te(mk(d) - wb, V), 0, 1.0)
         return mk(d)
-    if method in ("qp", "qp_sn"):
+    if method in ("qp", "qp_sn") or method.startswith("qptc"):
         alpha = IC_SYN * omega * z
         neutral = method == "qp_sn"
+        # 거래비용 항(E4c): kappa x 편도 비용 x |w - cur|. |x|는 sqrt(x^2 + eps)로 매끈하게. kappa = 상각 배수
+        kap = float(method[4:]) * COST if method.startswith("qptc") and cur is not None else 0.0
+        cur_ = cur if cur is not None else wb
+        eps = 1e-8
 
         def solve(lam):
-            obj = lambda w: -(alpha @ (w - wb)) + lam * (w - wb) @ V @ (w - wb) * 252
-            jac = lambda w: -alpha + 2 * lam * 252 * V @ (w - wb)
+            obj = lambda w: (-(alpha @ (w - wb)) + lam * (w - wb) @ V @ (w - wb) * 252
+                             + kap * 12 * np.sqrt((w - cur_) ** 2 + eps).sum())
+            jac = lambda w: (-alpha + 2 * lam * 252 * V @ (w - wb)
+                             + kap * 12 * (w - cur_) / np.sqrt((w - cur_) ** 2 + eps))
             cons = [{"type": "eq", "fun": lambda w: w.sum() - 1}]
             for s, cap in sec_bm.items():
                 m = (secs == s).astype(float)
@@ -104,7 +111,7 @@ def build(method, z, wb, V, secs, sec_bm, omega):
                     cons.append({"type": "eq", "fun": lambda w, m=m, cap=cap: m @ w - cap})
                 else:
                     cons.append({"type": "ineq", "fun": lambda w, m=m, cap=cap: 2 * cap - m @ w})
-            r = minimize(obj, wb, jac=jac, method="SLSQP", bounds=[(0, b + 0.05) for b in wb], constraints=cons,
+            r = minimize(obj, cur_ if kap > 0 else wb, jac=jac, method="SLSQP", bounds=[(0, b + 0.05) for b in wb], constraints=cons,
                          options={"maxiter": 200, "ftol": 1e-10})
             return r.x
         # λ가 클수록 TE가 작아진다 -> log λ 이분법
@@ -178,10 +185,12 @@ def main():
             for si, z in enumerate(zs):
                 z = (z - z.mean()) / (z.std() + 1e-12)
                 for meth in methods:
-                  tgt = build(meth, z, wb, V, secs, sec_bm, omega)
+                  tgt0 = None if meth.startswith("qptc") else build(meth, z, wb, V, secs, sec_bm, omega)
                   for band in bands:
                     key = (sname, si, meth, band)
                     pw = prev_w.get(key)
+                    tgt = tgt0 if tgt0 is not None else build(meth, z, wb, V, secs, sec_bm, omega,
+                                                              cur=pw.reindex(cols).fillna(0).values if pw is not None else None)
                     if pw is None:
                         w, turn = tgt, 0.0
                     else:
