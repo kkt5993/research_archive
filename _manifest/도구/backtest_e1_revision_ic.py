@@ -6,7 +6,7 @@
 
 데이터: research.duckdb qw_cov_ts
   - E121500.M  영업이익 컨센서스(월말 Base Date, period YYYYAS = 연간)  -> 시점 정보
-  - S100300    수정주가(일별), S101200 시가총액(일별)
+  - S100300    수정주가(일별), S102100 시가총액(일별)
 유니버스: 커버리지 유니버스 CSV(2026-12-04)에서 SK오션플랜트(범위 밖) 제외.
   주 분석 = 관찰 목록(미용기기·미용의료 4) 제외 46종목, 강건성 = 포함 50종목.
 
@@ -36,7 +36,7 @@ SECTOR_MAP = {"조선": "조선", "화장품": "화장품", "미용기기·미�
 
 def load(c, codes):
     q = """select code, as_of, item_code, period, value from qw_cov_ts
-           where code in ({}) and item_code in ('E121500.M','S100300','S101200')""".format(",".join(f"'{x}'" for x in codes))
+           where code in ({}) and item_code in ('E121500.M','S100300','S102100')""".format(",".join(f"'{x}'" for x in codes))
     return c.execute(q).df()
 
 
@@ -73,7 +73,7 @@ def main():
     d = load(c, u["코드"].tolist()); d["as_of"] = pd.to_datetime(d["as_of"])
 
     px = d[d.item_code == "S100300"].pivot_table(index="as_of", columns="code", values="value").sort_index()
-    mc = d[d.item_code == "S101200"].pivot_table(index="as_of", columns="code", values="value").sort_index()
+    mc = d[d.item_code == "S102100"].pivot_table(index="as_of", columns="code", values="value").sort_index()
     op = d[(d.item_code == "E121500.M") & d.period.str.endswith("AS")].copy()
     op["fy"] = op.period.str[:4].astype(int)
     opw = op.pivot_table(index=["as_of", "code"], columns="fy", values="value")
