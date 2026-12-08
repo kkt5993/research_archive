@@ -10,7 +10,8 @@
   위험 모형: E5 결론대로 업종 팩터 모형(직전 252거래일).
   제약(실제 운용과 같게): 롱온리, 비중 합 1, 업종 비중 <= BM 업종 비중 x 2, 종목 비중 <= BM 비중 + 5%p.
   위험 예산: 모든 방법의 사전 TE를 연 5%에 맞춘다(방법마다 강도 계수를 이분법으로 조정). 같은 위험으로 누가 더 버나를 본다.
-  비용: 편도 회전율 x 0.25%(수수료, 거래세, 충격 평균 가정)를 매월 뺀다.
+  비용: 편도 회전율 x 0.25%(수수료, 거래세, 충격 평균 가정)를 매월 뺀다. 0.50% 가정 IR(ir_cost50)도 낸다.
+  무거래 구간(--bands): 목표와 현재 비중 차이가 band(비중 단위, 0.005 = 0.5%p)를 넘는 종목만 옮긴다(E4b).
 점수
   real  : E1 업종 중립 1개월 수정 점수(IC 약 0.03, 유의하지 않음). 실제 신호로 돌려 본 결과
   synth : 알고 있는 IC를 가진 합성 점수. z = IC x (다음 달 업종 중립 실현 수익 순위 z) + sqrt(1-IC^2) x 잡음, IC = 0.05.
@@ -120,7 +121,9 @@ def build(method, z, wb, V, secs, sec_bm, omega):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--univ", required=True); ap.add_argument("--out", default="/tmp/e4")
-    ap.add_argument("--seeds", type=int, default=20); a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    ap.add_argument("--seeds", type=int, default=20)
+    ap.add_argument("--methods", default="bm,tilt,heur,qp,qp_sn"); ap.add_argument("--bands", default="0")
+    a = ap.parse_args(); methods = a.methods.split(","); bands = [float(x) for x in a.bands.split(",")]; out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     u = bt.universe(a.univ); u = u[~u.obs]; c = bt.connect()
     codes = u.index.tolist()
     p = bt.prices(c, codes); px, mc = p["S100300"], p["S102100"]
@@ -174,33 +177,42 @@ def main():
         for sname, zs in scores.items():
             for si, z in enumerate(zs):
                 z = (z - z.mean()) / (z.std() + 1e-12)
-                for meth in ("bm", "tilt", "heur", "qp", "qp_sn"):
-                    w = build(meth, z, wb, V, secs, sec_bm, omega)
-                    key = (sname, si, meth)
+                for meth in methods:
+                  tgt = build(meth, z, wb, V, secs, sec_bm, omega)
+                  for band in bands:
+                    key = (sname, si, meth, band)
                     pw = prev_w.get(key)
-                    turn = 0.5 * np.abs(w - (pw.reindex(cols).fillna(0).values if pw is not None else wb)).sum() if pw is not None else 0.0
+                    if pw is None:
+                        w, turn = tgt, 0.0
+                    else:
+                        cur = pw.reindex(cols).fillna(0).values
+                        # 무거래 구간: 목표와 현재 비중 차이가 band(비중 %p)를 넘는 종목만 목표로 옮긴다
+                        w = np.where(np.abs(tgt - cur) > band, tgt, cur); w = np.clip(w, 0, None); w = w / w.sum()
+                        turn = 0.5 * np.abs(w - cur).sum()
                     act = w - wb
                     tc = np.corrcoef(act * omega, z)[0, 1] if act.std() > 0 else np.nan
-                    rows.append(dict(t=t.date(), score=sname, seed=si, method=meth, ret=w @ r_next, bm=bm_ret,
+                    rows.append(dict(t=t.date(), score=sname, seed=si, method=meth, band=band, ret=w @ r_next, bm=bm_ret,
                                      active=w @ r_next - bm_ret - turn * COST, active_gross=w @ r_next - bm_ret,
                                      turnover=turn, te_ex=te(act, V), tc=tc, n=len(cols)))
                     prev_w[key] = pd.Series(w * (1 + r_next) / (w @ (1 + r_next)), index=cols)  # 다음 리밸런싱 직전(가격 변동 반영) 비중
     df = pd.DataFrame(rows); df.to_csv(out / "e4_monthly.csv", index=False, encoding="utf-8-sig")
+    df["active_cost50"] = df.active_gross - df.turnover * 0.005
 
     def agg(g):
         act = g.active; ann = act.mean() * 12; tev = act.std() * np.sqrt(12)
         return pd.Series(dict(months=len(g), active_ann=ann, active_gross_ann=g.active_gross.mean() * 12, te_real=tev,
                               ir=ann / tev if tev > 0 else np.nan, sharpe=g.ret.mean() * 12 / (g.ret.std() * np.sqrt(12)),
-                              turnover_ann=g.turnover.mean() * 12, te_ex=g.te_ex.mean(), tc=g.tc.mean()))
-    per = df.groupby(["score", "seed", "method"]).apply(agg).reset_index()
-    res = per.groupby(["score", "method"]).agg({k: "mean" for k in ["months", "active_ann", "active_gross_ann", "te_real", "ir",
-                                                                    "sharpe", "turnover_ann", "te_ex", "tc"]}).reset_index()
-    sd = per.groupby(["score", "method"]).ir.std().rename("ir_sd_across_seeds").reset_index()
-    res = res.merge(sd, on=["score", "method"])
+                              turnover_ann=g.turnover.mean() * 12, te_ex=g.te_ex.mean(), tc=g.tc.mean(),
+                              ir_cost50=g.active_cost50.mean() * 12 / (g.active_cost50.std() * np.sqrt(12)) if tev > 0 else np.nan))
+    per = df.groupby(["score", "seed", "method", "band"]).apply(agg).reset_index()
+    res = per.groupby(["score", "method", "band"]).agg({k: "mean" for k in ["months", "active_ann", "active_gross_ann", "te_real", "ir",
+                                                                    "sharpe", "turnover_ann", "te_ex", "tc", "ir_cost50"]}).reset_index()
+    sd = per.groupby(["score", "method", "band"]).ir.std().rename("ir_sd_across_seeds").reset_index()
+    res = res.merge(sd, on=["score", "method", "band"])
     # 합성 점수에서 방법 간 IR 차이: seed별 차이의 평균과 seed 간 t
-    syn = per[per.score == "synth"].pivot(index="seed", columns="method", values="ir")
+    syn = per[(per.score == "synth") & (per.band == bands[0])].pivot(index="seed", columns="method", values="ir")
     diffs = {f"{m}-tilt": dict(mean=float((syn[m] - syn["tilt"]).mean()), t=float(bt.tstat(syn[m] - syn["tilt"])))
-             for m in ("qp", "qp_sn", "heur")} if len(syn) > 2 else {}
+             for m in ("qp", "qp_sn", "heur") if m in syn and "tilt" in syn} if len(syn) > 2 else {}
     res.to_csv(out / "e4_results.csv", index=False, encoding="utf-8-sig")
     meta = dict(months=int(df.t.nunique()), first=str(df.t.min()), last=str(df.t.max()), seeds=a.seeds, te_target=TE_TARGET,
                 cost=COST, ic_synth=IC_SYN, ir_diffs_synth=diffs,
